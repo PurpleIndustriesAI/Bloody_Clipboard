@@ -69,6 +69,20 @@
       "mounted": false
     },
     "installed_version": "0.1.1.1",
-    "latest_build_gui_verified": false
+    "latest_build_gui_verified": false,
+    "compact_ui_a16_review": {
+      "job": "BLOODY-CLIPBOARD-COMPACT-UI-A1.6",
+      "status": "reviewed_source_only_trial_candidate",
+      "source": "native/windows/BloodyClipboard.cs",
+      "manifest": "native/windows/manifest-compact-a16.json",
+      "guide": "native/windows/COMPACT_UI_A16.md",
+      "assembly_version": "0.1.2.0",
+      "synthetic_controls": 613,
+      "geometry_controls": 3,
+      "local_key_controls": 2,
+      "independent_source_review": true,
+      "actual_native_acceptance": false,
+      "release_published": false
+    }
   }
 }

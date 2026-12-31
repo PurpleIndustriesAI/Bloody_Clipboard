@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "job": "BLOODY-CLIPBOARD-COMPACT-UI-A1.6",
+  "category": "native Windows compact interface",
+  "tags": [
+    "clipboard",
+    "Windows",
+    "Argus visual reference",
+    "compact popup",
+    "high contrast",
+    "tray",
+    "source review"
+  ],
+  "status": "reviewed_source_only_trial_candidate",
+  "assemblyVersion": "0.1.2.0",
+  "parent": "de240848e0378bf03fb5f6e59bbbff1e4d8f674f",
+  "source": {
+    "path": "native/windows/BloodyClipboard.cs",
+    "bytes": 69444,
+    "sha256": "2671f921aa873716bd7474dbf1bc58e78c506f9d003a489646d05eca71e6c233",
+    "git_blob": "1559659d6ae00448a069eceef110b1362c2d59e0",
+    "preimage": {
+      "bytes": 36110,
+      "sha256": "685bca1bace9d1904bc11f2b73d2e471f34f5aa0d0b9e2535de1348331a374f4",
+      "git_blob": "ffd8effc140832c4ecf905bb928891052af305e2"
+    },
+    "unversioned_review_sha256": "c7e091228092692b865a72116efc98cb999832acc986fe75c2fa083c61e4b34d"
+  },
+  "reviewPe": {
+    "bytes": 116736,
+    "sha256": "d02562bc79f6dd6509d0c0aaa2077790fbc2239bb11bf35de3c5cecee703b669",
+    "signed": false,
+    "distributed": false
+  },
+  "verification": {
+    "compiled": true,
+    "warningsAsErrors": true,
+    "syntheticClipboard": 59,
+    "syntheticController": 82,
+    "syntheticMetadata": 98,
+    "syntheticNarrowChord": 290,
+    "syntheticShortcut": 79,
+    "syntheticStartup": 5,
+    "totalChecks": 613,
+    "nativeIsolatedGeometry": 3,
+    "localSyntheticKeyCommands": 2,
+    "independentSourceReview": true,
+    "exactIncrementalRollback": true,
+    "exactCanonicalRollback": true,
+    "realClipboard": false,
+    "realMedia": false,
+    "physicalWinV": false,
+    "shellTrayRegistration": false,
+    "installed": false
+  },
+  "rollback": {
+    "source": "Restore exact parent source through Git in disposable review checkout",
+    "previousPeVersion": "0.1.1.4",
+    "previousPeSha256": "6e2077fe432362b9cbbade35b72f4cb2358c765186a164a6f78ae11a3fb41f6b"
+  },
+  "preserved": {
+    "buildScript": "67ec7943a5bcb92eccf77eb906808617d07c11b4",
+    "installScript": "d810486653cce4a1b449a4bbff27c98ea9b6980b",
+    "uninstallScript": "c0161985b70aecbcfb74a7874b034ee491f52292",
+    "releaseManifest": "f44a40eb7eb406cb6aae06fe25afe40b1d5e9152",
+    "note": "Existing scripts and manifest describe prior review executable; do not use them for the new candidate. Matching package metadata is a separate release staging task."
+  },
+  "author": "Astra source and compile; Orion independent source review; exact served OpenAI variants unavailable",
+  "nativeAcceptancePending": true
+}

@@ -11,3 +11,7 @@ For the reviewed native Windows bridge, read [A2 instructions](native/windows/RE
 Use [capture A3](native/windows/capture/README.md) and [durable A3](native/windows/durable/README.md) exact manifests for separate source integration. Keep default session only, root loss/census gates and immutable consent; use exact fictional controls before native mounting. Do not claim source tests establish native effects.
 
 Review the mounted capture A2 controller and exact normal upgrade in native/windows/README.md. Preserve root quarantine on uncertain cleanup and no automatic watcher or real media tests.
+
+## Compact Windows review A1.6
+
+Use [compact source and verification](native/windows/COMPACT_UI_A16.md) and its dedicated source review manifest. Preserve the existing runtime permissions, session history, exact prior binary and matching release metadata. Review actual isolated native UI, then verify current physical shortcut and clipboard behavior independently. Do not treat the existing previous installer as a candidate installer or mark source review as native completion.
