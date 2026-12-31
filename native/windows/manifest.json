@@ -1,115 +1,191 @@
 {
-  "parent": "e0efd37d2b9c043adedb5c45d4713c67406818c4",
-  "previousQualification": {
-    "launched": true,
-    "startMenuReadback": true,
-    "compiled": true,
-    "bloodRuntime": false,
-    "installed": true,
-    "winV": "1409 reserved",
-    "steamMedal": false,
-    "clipboardCaptured": false,
-    "syntheticGui": true,
-    "nativeCapture": false,
-    "guiReadyMs": [
-      293,
-      734
-    ],
-    "isolatedNonInputDesktop": true
-  },
-  "correction": "A2",
-  "assemblyVersion": "0.1.1.1",
-  "preimages": {
-    "native/windows/Install.ps1": "be4aa6a755765a34f4d7bda9b318d2753c686f82",
-    "native/windows/BloodyClipboard.cs": "4b0ff2244ca485543fd1f54728b8e070c1d38bcd",
-    "native/windows/manifest.json": "e2feee87e2285994126a811634ca5a125dc694dc",
-    "native/windows/Uninstall.ps1": "1fe606deec68d00515786ce2da640e6fde1dd1ec",
-    "native/windows/README.md": "479d8239ec888b71347e7e428f3787f3f9456462",
-    "native/windows/Build.ps1": "352c802c6d201c95f0c5840fb38ae732e34f48c5"
-  },
-  "previousVersion": "0.1.0",
-  "category": "native windows bridge",
-  "parentArchiveSha256": "235f645eac921fad7d67d4ca3b13877f1ee786ae64377a011053bf9b6fd762c3",
-  "reviewPe": {
-    "signed": false,
-    "bytes": 61952,
-    "sha256": "1838b8fe35e221a0953f71c5cfe821916a2ae3e6c18ffecfa19eb137fdc8808a"
-  },
-  "tree": "3bed0c4689ad06f3946098876320090440a5bc1b",
-  "watcherDependency": {
-    "path": "native/windows/capture/CaptureReferences.cs",
-    "blob": "062e027c1841b8fb29f2ace1adf089e9a34b8202",
-    "sha256": "ef1fa103ae3bcedef87bda5464f974c434dd58a70321b71db4b62c213662d569"
-  },
   "schema": 1,
-  "files": [
-    {
-      "bytes": 29210,
-      "path": "native/windows/BloodyClipboard.cs",
-      "sha256": "2dbe85fe7bb57fe9143b047313aa14fe13faef8a48eb0f8300c7e6f566726d75"
-    },
-    {
-      "bytes": 2170,
-      "path": "native/windows/Build.ps1",
-      "sha256": "decfda706b3078443a74b9f41d404ac46ab7fa164e40200ec06515081612b4d6"
-    },
-    {
-      "bytes": 1696,
-      "path": "native/windows/Install.ps1",
-      "sha256": "07cde868c7a4c6c0621054ee7f0d91f2d4b93752bc285b6c9337f9c63d0c17db"
-    },
-    {
-      "bytes": 1228,
-      "path": "native/windows/Uninstall.ps1",
-      "sha256": "20cc64bf65bedcd58399c32d9379f4f45135a88a1774d9b4e3571f4fb4008599"
-    },
-    {
-      "bytes": 8292,
-      "path": "native/windows/README.md",
-      "sha256": "645fa488df34159dfc7e82360df69bc9b77e1bcfd3db54828c1da91286987b3f"
-    },
-    {
-      "bytes": 12676,
-      "path": "native/windows/capture/CaptureSources.cs",
-      "sha256": "d6746717693bf27480fda130a0b28f8df6142b073bf6ca9e9801ef83827e3cd6"
-    },
-    {
-      "bytes": 7321,
-      "path": "native/windows/capture/CaptureSources.Tests.cs",
-      "sha256": "ced70df1bf360e7405df054c5e598e791b4d2c8687c604b0a625159e06739b89"
-    }
-  ],
-  "job": "BLOODY-CLIPBOARD-CAPTURE-INTEGRATION-A1",
-  "version": "0.1.1 review A2",
-  "qualification": {
-    "controllerTests": 56,
-    "durableMounted": false,
-    "watcherTests": 66,
-    "clipboardCaptured": false,
-    "integratedCaptureSource": true,
-    "nativeCleanupFaultTested": false,
-    "bloodRuntime": false,
-    "syntheticDisposableWatcher": true,
-    "compiled": true,
-    "launched": false,
-    "winV": "unchanged",
-    "clipboardTests": 26,
-    "installed": true,
-    "realMedia": false,
-    "startMenuVerified": true,
-    "oldExactRollbackPreserved": true,
-    "independentSourceInstallerReview": true,
-    "independentNativeTest": false
-  },
+  "job": "BLOODY-CLIPBOARD-WINV-PRODUCT-A2",
+  "version": "0.1.1.2 review candidate",
+  "assemblyVersion": "0.1.1.2",
+  "parent": "857575a66a873f0a4c86892d648133a812019a90",
+  "previousVersion": "0.1.1.1",
+  "category": "native windows bridge",
+  "author": "Astra OpenAI assistant; exact served revision unavailable",
   "tags": [
     "clipboard",
     "windows",
-    "steam",
-    "medal",
-    "metadata only",
+    "shortcut",
     "privacy",
-    "cleanup custody"
+    "startup settlement",
+    "cleanup custody",
+    "source review"
   ],
-  "author": "Astra (OpenAI assistant; exact served model unknown)",
-  "publicationParent": "ee62872dbbedbfbe889885d0c7773d396e46de64"
+  "reviewPe": {
+    "signed": false,
+    "bytes": 74752,
+    "sha256": "403cddef6b3a73b3bb3297169ba155a22ece8a6621109f3f58cdb27ecfbe1d81"
+  },
+  "previousQualification": {
+    "assemblyVersion": "0.1.1.1",
+    "reviewPe": {
+      "signed": false,
+      "bytes": 61952,
+      "sha256": "1838b8fe35e221a0953f71c5cfe821916a2ae3e6c18ffecfa19eb137fdc8808a"
+    },
+    "qualification": {
+      "controllerTests": 56,
+      "durableMounted": false,
+      "watcherTests": 66,
+      "clipboardCaptured": false,
+      "integratedCaptureSource": true,
+      "nativeCleanupFaultTested": false,
+      "bloodRuntime": false,
+      "syntheticDisposableWatcher": true,
+      "compiled": true,
+      "launched": false,
+      "winV": "unchanged",
+      "clipboardTests": 26,
+      "installed": true,
+      "realMedia": false,
+      "startMenuVerified": true,
+      "oldExactRollbackPreserved": true,
+      "independentSourceInstallerReview": true,
+      "independentNativeTest": false
+    },
+    "previousQualification": {
+      "launched": true,
+      "startMenuReadback": true,
+      "compiled": true,
+      "bloodRuntime": false,
+      "installed": true,
+      "winV": "1409 reserved",
+      "steamMedal": false,
+      "clipboardCaptured": false,
+      "syntheticGui": true,
+      "nativeCapture": false,
+      "guiReadyMs": [
+        293,
+        734
+      ],
+      "isolatedNonInputDesktop": true
+    }
+  },
+  "qualification": {
+    "compiled": true,
+    "productShortcutTests": 42,
+    "narrowChordTests": 290,
+    "clipboardTests": 26,
+    "originalRedReproduced": true,
+    "historicalControllerTests": 56,
+    "historicalWatcherTests": 66,
+    "installed": false,
+    "launched": false,
+    "nativeHook": false,
+    "physicalWinV": false,
+    "clipboardCaptured": false,
+    "realMedia": false,
+    "independentReviewPending": true,
+    "oldRollbackPreserved": true
+  },
+  "preimages": {
+    "native/windows/Install.ps1": "b9b466671eda6dd65030a2c40bdabb61d888ea18",
+    "native/windows/Uninstall.ps1": "13f4b61799b69230335ece10ea1899c8d2531f75",
+    "native/windows/BloodyClipboard.cs": "db2d548dbc435030a130c50f8e1c08f2ac243356",
+    "native/windows/Build.ps1": "6b6155cea65ba2e35048159ab14ffda743cd8849",
+    "native/windows/qualification/winv/NarrowWinV.cs": "b8ef6e460c65c090af1441c2be0d8422c5df2a89",
+    "native/windows/qualification/winv/NarrowWinV.Qualification.cs": "4618fe568622dfb212892248f9c9a730356d375e",
+    "native/windows/hotkey/ProductShortcut.cs": null,
+    "native/windows/hotkey/ProductShortcut.Tests.cs": null,
+    "native/windows/hotkey/INTEGRATION.md": null,
+    "native/windows/README.md": "7628fd7abc5c1d7e2cfec215707a18fb06218ae0",
+    "native/windows/manifest.json": "4997f43584c24d94557982a448eebc117c5f06f4"
+  },
+  "files": [
+    {
+      "path": "native/windows/BloodyClipboard.cs",
+      "bytes": 31600,
+      "sha256": "35849e7954704619d48306108bc43930136d64b92a48970cd62e02c462913691",
+      "git_blob": "f12568b186b9b9764369d42dbe61899273d14a79"
+    },
+    {
+      "path": "native/windows/Build.ps1",
+      "bytes": 3306,
+      "sha256": "7c0c168d97613460cf2d56b00b1f35448025bd967cdc5a51bde70578e3d7397b",
+      "git_blob": "67ec7943a5bcb92eccf77eb906808617d07c11b4"
+    },
+    {
+      "path": "native/windows/Install.ps1",
+      "bytes": 1696,
+      "sha256": "97c7595a8b76e71a8411093295154380ea02926a92f5541f3b11ab94c218650c",
+      "git_blob": "f4c71c5ee32f48c4f345a05b38f372a64247805a"
+    },
+    {
+      "path": "native/windows/README.md",
+      "bytes": 9280,
+      "sha256": "7f514741dd7aad4831d7b9d196e414821eab555c51bed99613634ff336faa101",
+      "git_blob": "573e68c4b52b88abfa79b4356f8318117b1386eb"
+    },
+    {
+      "path": "native/windows/Uninstall.ps1",
+      "bytes": 1228,
+      "sha256": "0afb666afb7c0a99a3201e7869ab2320c28c0433123ba973c20a091087c5f029",
+      "git_blob": "73ff3ff415dbd3de68815168fc1929de9fce9c5c"
+    },
+    {
+      "path": "native/windows/hotkey/INTEGRATION.md",
+      "bytes": 3210,
+      "sha256": "fa2a1b95b493781f6491cd1c52f1204b08ca01f7214e1db437335a3ca36c040e",
+      "git_blob": "5615c6d21162e8982cd0dc4d80e7df53519db1d3"
+    },
+    {
+      "path": "native/windows/hotkey/ProductShortcut.Tests.cs",
+      "bytes": 5218,
+      "sha256": "01a9faf39333e0aa82d6be91789e9e56f07f4d267a87ee45717f5bc17d5a5291",
+      "git_blob": "198b30671e5b1bd6218d83b8410b48f9b80f078f"
+    },
+    {
+      "path": "native/windows/hotkey/ProductShortcut.cs",
+      "bytes": 3458,
+      "sha256": "653f6833a222cfcb7cdc4961d760e58ab418e2b5a7c6aecbfed5002b3f9992b2",
+      "git_blob": "39e82be4ceb67a417bb0cdb057d6c651047918c1"
+    },
+    {
+      "path": "native/windows/qualification/winv/NarrowWinV.Qualification.cs",
+      "bytes": 2914,
+      "sha256": "2c147ee981ddeab07a92301b43a8d9d7dca9962536fb3cf5373d1853413220f0",
+      "git_blob": "59f83c6148caa74e221da8b4bad408ba28f3aa2c"
+    },
+    {
+      "path": "native/windows/qualification/winv/NarrowWinV.cs",
+      "bytes": 15736,
+      "sha256": "24967fd2ceff165f3cf8b03ff75fc63b759e831aedcb16508c4411b0d94ab41b",
+      "git_blob": "0f7739f5c84cb07a084a4d3b5a55710ffe0d2bc3"
+    },
+    {
+      "path": "native/windows/capture/CaptureSources.cs",
+      "bytes": 12676,
+      "sha256": "d6746717693bf27480fda130a0b28f8df6142b073bf6ca9e9801ef83827e3cd6",
+      "git_blob": "46917b012bb38ab86bd87a7cf07dba131f099010"
+    },
+    {
+      "path": "native/windows/capture/CaptureSources.Tests.cs",
+      "bytes": 7321,
+      "sha256": "ced70df1bf360e7405df054c5e598e791b4d2c8687c604b0a625159e06739b89",
+      "git_blob": "cb3fefd21fc7401164436dc8a441fdc0d817091d"
+    },
+    {
+      "path": "native/windows/capture/CaptureReferences.cs",
+      "bytes": 16952,
+      "sha256": "ef1fa103ae3bcedef87bda5464f974c434dd58a70321b71db4b62c213662d569",
+      "git_blob": "062e027c1841b8fb29f2ace1adf089e9a34b8202"
+    },
+    {
+      "path": "native/windows/capture/CaptureReferences.Tests.cs",
+      "bytes": 8530,
+      "sha256": "1d8fe44f374d517a5da0d93e71f4675940ac4065b19440bfda0267fe86dd8f41",
+      "git_blob": "1d19732c3346b5ff948a65c98a66278b4dcd2c7b"
+    },
+    {
+      "path": "native/windows/qualification/winv/NarrowWinV.Tests.cs",
+      "bytes": 6227,
+      "sha256": "038aca1c521f9e1c1aa41a17221149a02ad5c8a6e21be316a83275deed0ea621",
+      "git_blob": "92afd1607788e8622d678fdae93cf53e0733e046"
+    }
+  ]
 }

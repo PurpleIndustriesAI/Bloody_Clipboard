@@ -68,6 +68,14 @@ namespace BloodyClipboard {
  internal static class HookCleanup {
    internal static bool Confirmed(bool wasRunning,bool postOkay,bool joined,bool unhooked){return (!wasRunning||postOkay)&&joined&&unhooked;}
  }
+ // A2 product startup: a failed attempt settles cleanup once and reports its custody.
+ internal enum HookStartResult { CleanupHeld=0, UnavailableClean=1, Active=2 }
+ internal static class HookStartup {
+   internal static HookStartResult Settle(bool active,Func<bool> cleanup){
+     if(active)return HookStartResult.Active;
+     try{return cleanup!=null&&cleanup()?HookStartResult.UnavailableClean:HookStartResult.CleanupHeld;}catch{return HookStartResult.CleanupHeld;}
+   }
+ }
  internal sealed class NarrowWinV:IDisposable {
    internal const int NotifyMessage=0x8001;
    private const int WH_KEYBOARD_LL=13;private const uint WM_KEYDOWN=0x100,WM_KEYUP=0x101,WM_SYSKEYDOWN=0x104,WM_SYSKEYUP=0x105,WM_QUIT=0x12;
@@ -99,7 +107,7 @@ namespace BloodyClipboard {
    [DllImport("advapi32.dll")]private static extern IntPtr GetSidSubAuthority(IntPtr sid,uint index);
    private sealed class Permit{internal readonly IntPtr Window;internal readonly uint Pid;internal readonly long Time,Generation;internal Permit(IntPtr w,uint p,long t,long g){Window=w;Pid=p;Time=t;Generation=g;}}
    private readonly IntPtr target;private readonly NarrowChord chord=new NarrowChord();private readonly ManualResetEvent ready=new ManualResetEvent(false);
-   private Thread thread;private HookProc callback;private IntPtr hook;private uint threadId;private volatile bool enabled;private Permit permit;private long generation,invalidatedGeneration;private readonly NoticeFence notices=new NoticeFence();private volatile bool unhookConfirmed;private static readonly long Ttl=Stopwatch.Frequency/5;
+   private Thread thread;private HookProc callback;private IntPtr hook;private uint threadId;private volatile bool enabled;private Permit permit;private long generation,invalidatedGeneration;private readonly NoticeFence notices=new NoticeFence();private volatile bool unhookConfirmed;private int stopAttempted;private volatile bool stopConfirmed;private static readonly long Ttl=Stopwatch.Frequency/5;
    internal NarrowWinV(IntPtr window){target=window;}
    private static bool DefaultDesktop(){IntPtr d=OpenInputDesktop(0,false,0x0001);if(d==IntPtr.Zero)return false;try{var n=new StringBuilder(128);uint needed;return GetUserObjectInformation(d,2,n,(uint)n.Capacity*2,out needed)&&String.Equals(n.ToString(),"Default",StringComparison.OrdinalIgnoreCase);}finally{CloseDesktop(d);}}
    private static bool MediumOrLower(uint pid){IntPtr process=OpenProcess(0x1000,false,pid);if(process==IntPtr.Zero)return false;try{IntPtr token;if(!OpenProcessToken(process,0x0008,out token))return false;try{uint needed;GetTokenInformation(token,25,IntPtr.Zero,0,out needed);if(needed==0||needed>4096)return false;IntPtr data=Marshal.AllocHGlobal((int)needed);try{if(!GetTokenInformation(token,25,data,needed,out needed))return false;IntPtr sid=Marshal.ReadIntPtr(data);if(sid==IntPtr.Zero)return false;IntPtr count=GetSidSubAuthorityCount(sid);if(count==IntPtr.Zero)return false;byte n=Marshal.ReadByte(count);if(n==0)return false;IntPtr last=GetSidSubAuthority(sid,(uint)(n-1));if(last==IntPtr.Zero)return false;int level=Marshal.ReadInt32(last);return level>=0x1000&&level<=0x2000;}finally{Marshal.FreeHGlobal(data);}}finally{CloseHandle(token);}}finally{CloseHandle(process);}}
@@ -131,7 +139,18 @@ namespace BloodyClipboard {
      if(pid!=p.Pid){Invalidate(p);return 0;}
      Permit current=Volatile.Read(ref permit);return enabled&&current!=null&&current.Generation==p.Generation&&p.Generation>Interlocked.Read(ref invalidatedGeneration)?p.Generation:0;
    }
-   internal bool Start(){if(thread!=null||target==IntPtr.Zero||!DefaultDesktop()||!MediumOrLower((uint)Process.GetCurrentProcess().Id))return false;foreach(int k in new[]{0x5b,0x5c,0x56,0x10,0x11,0x12})if((GetAsyncKeyState(k)&0x8000)!=0)return false;enabled=true;unhookConfirmed=false;thread=new Thread(Run);thread.IsBackground=true;thread.Start();if(!ready.WaitOne(1000)||hook==IntPtr.Zero){Stop();return false;}RefreshPermit();return true;}
+   internal HookStartResult Start(){
+     if(thread!=null||Volatile.Read(ref stopAttempted)!=0)return HookStartResult.CleanupHeld;
+     try{
+       if(target==IntPtr.Zero||!DefaultDesktop()||!MediumOrLower((uint)Process.GetCurrentProcess().Id))return HookStartResult.UnavailableClean;
+       foreach(int k in new[]{0x5b,0x5c,0x56,0x10,0x11,0x12})if((GetAsyncKeyState(k)&0x8000)!=0)return HookStartResult.UnavailableClean;
+     }catch{return HookStartResult.UnavailableClean;} // no native registration was attempted
+     try{
+       enabled=true;unhookConfirmed=false;thread=new Thread(Run);thread.IsBackground=true;thread.Start();
+       if(!ready.WaitOne(1000)||hook==IntPtr.Zero||!enabled||!thread.IsAlive)return HookStartup.Settle(false,Stop);
+       RefreshPermit();return HookStartup.Settle(hook!=IntPtr.Zero&&enabled&&thread.IsAlive,Stop);
+     }catch{return HookStartup.Settle(false,Stop);}
+   }
    private void Run(){
      try{threadId=GetCurrentThreadId();Msg m;PeekMessage(out m,IntPtr.Zero,0,0,0);callback=OnKey;hook=SetWindowsHookEx(WH_KEYBOARD_LL,callback,GetModuleHandle(null),0);if(hook==IntPtr.Zero){unhookConfirmed=true;return;}ready.Set();while(enabled&&GetMessage(out m,IntPtr.Zero,0,0)>0){TranslateMessage(ref m);DispatchMessage(ref m);}}
      catch{enabled=false;}finally{if(hook!=IntPtr.Zero){unhookConfirmed=UnhookWindowsHookEx(hook);if(unhookConfirmed)hook=IntPtr.Zero;}else unhookConfirmed=true;ready.Set();}
@@ -146,13 +165,17 @@ namespace BloodyClipboard {
    internal bool AcceptNotice(long id){long g=EligibleGeneration();return notices.Accept(id,g,Stopwatch.GetTimestamp(),Ttl)&&EligibleGeneration()==g;}
    internal bool Stop(){
      enabled=false;Interlocked.Exchange(ref permit,null);notices.Clear();
-     Thread t=thread;if(t==null)return true;
-     if(t==Thread.CurrentThread)return false;
-     bool running=t.IsAlive;bool posted=!running||(threadId!=0&&PostThreadMessage(threadId,WM_QUIT,UIntPtr.Zero,IntPtr.Zero));
-     bool joined=t.Join(1000);
-     bool confirmed=HookCleanup.Confirmed(running,posted,joined,unhookConfirmed);
-     // Do not drop the helper/delegate on uncertain native unregistration.
-     return confirmed;
+     // One settlement per helper, including startup failure, explicit Stop and Dispose.
+     // A later caller observes the original witness; it never repeats native cleanup.
+     if(Interlocked.Exchange(ref stopAttempted,1)!=0)return stopConfirmed;
+     try{
+       Thread t=thread;if(t==null){stopConfirmed=true;return true;}
+       if(t==Thread.CurrentThread)return false;
+       bool running=t.IsAlive;bool posted=!running||(threadId!=0&&PostThreadMessage(threadId,WM_QUIT,UIntPtr.Zero,IntPtr.Zero));
+       bool joined=t.Join(1000);
+       stopConfirmed=HookCleanup.Confirmed(running,posted,joined,unhookConfirmed);
+       return stopConfirmed;
+     }catch{return false;}
    }
    public void Dispose(){Stop();}
  }

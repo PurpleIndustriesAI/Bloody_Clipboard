@@ -1,5 +1,5 @@
 $ErrorActionPreference='Stop'
-$expected='1838B8FE35E221A0953F71C5CFE821916A2AE3E6C18FFECFA19EB137FDC8808A'
+$expected='403CDDEF6B3A73B3BB3297169BA155A22ECE8A6621109F3F58CDB27ECFBE1D81'
 $dest=Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Programs\Bloody Clipboard'
 $link=Join-Path ([Environment]::GetFolderPath('Programs')) 'Bloody Clipboard.lnk'
 $exe=Join-Path $dest 'BloodyClipboard.exe'
