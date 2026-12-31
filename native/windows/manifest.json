@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "job": "BLOODY-CLIPBOARD-MEDAL-STEAM-PARITY-A2-REBASE",
-  "version": "combined source candidate; version assignment pending",
-  "assemblyVersion": "0.1.1.2",
-  "parent": "01fad13daada127b9354c7e91ab9b606805c018b",
-  "previousVersion": "0.1.1.1",
+  "job": "BLOODY-CLIPBOARD-PARITY-RELEASE-0113",
+  "version": "0.1.1.3 review candidate",
+  "assemblyVersion": "0.1.1.3",
+  "parent": "2a12fad70db96499bad3fb6c3f561de14fa3baeb",
+  "previousVersion": "0.1.1.2",
   "category": "native windows bridge",
   "author": "Astra OpenAI assistant; exact served revision unavailable",
   "tags": [
@@ -21,7 +21,11 @@
     "configured location",
     "cross drive"
   ],
-  "reviewPe": null,
+  "reviewPe": {
+    "signed": false,
+    "bytes": 80896,
+    "sha256": "489d660f8149293cd6d2cb6ea5627d4a05954bc48fa39cb5863182b7814b72dc"
+  },
   "previousQualification": {
     "assemblyVersion": "0.1.1.1",
     "reviewPe": {
@@ -68,39 +72,39 @@
     }
   },
   "qualification": {
-    "compiled": false,
-    "source_custody_verified": true,
-    "independent_review_pending": true,
+    "compiled": true,
+    "warningsAsErrors": true,
+    "clipboardTests": 26,
+    "controllerTests": 82,
+    "watcherTests": 98,
+    "narrowChordTests": 290,
+    "productShortcutTests": 42,
+    "totalChecks": 538,
+    "syntheticDisposableWatcher": true,
+    "actualProviderDiscovery": false,
     "installed": false,
     "launched": false,
-    "physicalWinV": false,
     "nativeHook": false,
+    "physicalWinV": false,
+    "clipboardCaptured": false,
     "realMedia": false,
-    "nativeCapture": false,
-    "actualProviderDiscovery": false,
-    "newPackageRequired": true,
-    "historicalWinVProductTests": 42,
-    "historicalNarrowChordTests": 290,
-    "historicalClipboardTests": 26,
-    "historicalCaptureControllerTests": 56,
-    "historicalCaptureWatcherTests": 66,
-    "candidateWindowsTests": "pending"
+    "durableMounted": false,
+    "independentPackageReviewPending": true,
+    "receiptSha256": "3f9ebd077d4773cabc2d411c24f528f041f933f1186e580be7b55db5d6e792b6"
   },
   "preimages": {
-    "native/windows/capture/CaptureReferences.cs": "062e027c1841b8fb29f2ace1adf089e9a34b8202",
-    "native/windows/capture/CaptureReferences.Tests.cs": "1d19732c3346b5ff948a65c98a66278b4dcd2c7b",
-    "native/windows/capture/CaptureSources.cs": "46917b012bb38ab86bd87a7cf07dba131f099010",
-    "native/windows/capture/CaptureSources.Tests.cs": "cb3fefd21fc7401164436dc8a441fdc0d817091d",
-    "native/windows/capture/PARITY.md": null,
-    "native/windows/README.md": "573e68c4b52b88abfa79b4356f8318117b1386eb",
-    "native/windows/manifest.json": "989aa4db03f4f27e8becc2c2c6650e9acf7b1bf0"
+    "native/windows/BloodyClipboard.cs": "f12568b186b9b9764369d42dbe61899273d14a79",
+    "native/windows/Install.ps1": "f4c71c5ee32f48c4f345a05b38f372a64247805a",
+    "native/windows/Uninstall.ps1": "73ff3ff415dbd3de68815168fc1929de9fce9c5c",
+    "native/windows/README.md": "e0a0fe04cbada9de85d29650fc607f796ecef81d",
+    "native/windows/manifest.json": "12bae72c4d0f121eb88cecf3c1fd4137eb598ba7"
   },
   "files": [
     {
       "path": "native/windows/BloodyClipboard.cs",
       "bytes": 31600,
-      "sha256": "35849e7954704619d48306108bc43930136d64b92a48970cd62e02c462913691",
-      "git_blob": "f12568b186b9b9764369d42dbe61899273d14a79"
+      "sha256": "408165ace6ed2c0f55e8db8b10b821655c9cadff9cfd60b8b7dce2b8f0fdb9f0",
+      "git_blob": "51254dcdddedfef63e3ebfd8ce8a7890bbc49b39"
     },
     {
       "path": "native/windows/Build.ps1",
@@ -111,20 +115,20 @@
     {
       "path": "native/windows/Install.ps1",
       "bytes": 1696,
-      "sha256": "97c7595a8b76e71a8411093295154380ea02926a92f5541f3b11ab94c218650c",
-      "git_blob": "f4c71c5ee32f48c4f345a05b38f372a64247805a"
+      "sha256": "7f5338be0753ac297e55b1de73abb071fcd193a9a085814d6dde3558d16bb49f",
+      "git_blob": "77437b6a889d587302a7b85f0dd94384c177d9b4"
     },
     {
       "path": "native/windows/README.md",
-      "bytes": 9958,
-      "sha256": "8ea1af92dcff8ef787e446c2a240aa0c6773a3b92f028c2bf1048b52151b52f8",
-      "git_blob": "e0a0fe04cbada9de85d29650fc607f796ecef81d"
+      "bytes": 11122,
+      "sha256": "e48bb8a5cdce9e20de55162d1b0659cd7189d613745c454d830085be27b17f6b",
+      "git_blob": "f72bfcb0214c82235680411696d384f11ef227f9"
     },
     {
       "path": "native/windows/Uninstall.ps1",
       "bytes": 1228,
-      "sha256": "0afb666afb7c0a99a3201e7869ab2320c28c0433123ba973c20a091087c5f029",
-      "git_blob": "73ff3ff415dbd3de68815168fc1929de9fce9c5c"
+      "sha256": "1228e97619cd3569f7661c084c599d18beae7085d6f95f17d1012516ad98cbbe",
+      "git_blob": "52b084977b5638ed988aede6807d88236ff59d70"
     },
     {
       "path": "native/windows/hotkey/INTEGRATION.md",
@@ -225,5 +229,29 @@
   "preserved_winV_installer_blobs": {
     "native/windows/Install.ps1": "f4c71c5ee32f48c4f345a05b38f372a64247805a",
     "native/windows/Uninstall.ps1": "73ff3ff415dbd3de68815168fc1929de9fce9c5c"
+  },
+  "previousParitySourceQualification": {
+    "compiled": false,
+    "source_custody_verified": true,
+    "independent_review_pending": true,
+    "installed": false,
+    "launched": false,
+    "physicalWinV": false,
+    "nativeHook": false,
+    "realMedia": false,
+    "nativeCapture": false,
+    "actualProviderDiscovery": false,
+    "newPackageRequired": true,
+    "historicalWinVProductTests": 42,
+    "historicalNarrowChordTests": 290,
+    "historicalClipboardTests": 26,
+    "historicalCaptureControllerTests": 56,
+    "historicalCaptureWatcherTests": 66,
+    "candidateWindowsTests": "pending"
+  },
+  "rollbackPe": {
+    "version": "0.1.1.2",
+    "bytes": 74752,
+    "sha256": "403cddef6b3a73b3bb3297169ba155a22ece8a6621109f3f58cdb27ecfbe1d81"
   }
 }

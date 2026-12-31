@@ -11,8 +11,8 @@ using System.Windows.Forms;
 using System.Diagnostics;
 using System.Reflection;
 [assembly:AssemblyTitle("Bloody Clipboard")]
-[assembly:AssemblyVersion("0.1.1.2")]
-[assembly:AssemblyFileVersion("0.1.1.2")]
+[assembly:AssemblyVersion("0.1.1.3")]
+[assembly:AssemblyFileVersion("0.1.1.3")]
 namespace BloodyClipboard {
   // Astra: OpenAI assistant; exact served model unknown. Original native bridge, not Blood runtime.
   internal sealed class Item {
