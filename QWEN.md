@@ -7,3 +7,5 @@ Run the 74 tracked synthetic tests after each change. The additional independent
 Use `preview/index.html` and `preview/test-preview.cjs` as the local interface fixture. The preview is not a native installer.
 
 For the reviewed native Windows bridge, read [A2 instructions](native/windows/README.md) and its exact manifest. Preserve marker ordering, bounded file drop parsing and opt in capture. A successful local install is a separate milestone from live clipboard or shortcut acceptance.
+
+Use [capture A3](native/windows/capture/README.md) and [durable A3](native/windows/durable/README.md) exact manifests for separate source integration. Keep default session only, root loss/census gates and immutable consent; use exact fictional controls before native mounting. Do not claim source tests establish native effects.

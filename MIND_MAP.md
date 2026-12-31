@@ -24,3 +24,8 @@
   * Actual executable and Start menu verified
   * Capture and shortcuts off by default
   * Separate live acceptance and Blood integration
+
+* Windows feature adapters
+  * Scoped media references, bounded census and event generations
+  * Exact consent, encrypted snapshot and durable unknown-write fence
+  * Native mounting and acceptance remain separate

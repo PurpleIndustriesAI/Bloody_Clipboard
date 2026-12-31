@@ -41,6 +41,22 @@
     "gui_ready_ms": [
       293,
       734
-    ]
+    ],
+    "feature_adapters": {
+      "capture": {
+        "path": "native/windows/capture/README.md",
+        "source_review": "pass",
+        "author_tests": 66,
+        "mounted": false,
+        "real_media_tested": false
+      },
+      "durable": {
+        "path": "native/windows/durable/README.md",
+        "source_review": "pass",
+        "author_tests": 57,
+        "mounted": false,
+        "actual_ntfs_tested": false
+      }
+    }
   }
 }

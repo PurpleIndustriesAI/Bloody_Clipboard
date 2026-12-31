@@ -1,0 +1,39 @@
+{
+  "correction": "A3",
+  "category": "native reference watcher",
+  "testPe": {
+    "sha256": "aef54164b56eb3d7999fda311c353f5485d1a9143125b93a2cd0ed044a11e713",
+    "bytes": 31232
+  },
+  "productMounted": false,
+  "tests": 66,
+  "schema": 1,
+  "job": "BLOODY-CLIPBOARD-CAPTURE-WATCHER-A1",
+  "author": "Astra (OpenAI assistant; exact served model unknown)",
+  "parentArchiveSha256": "feec1f8d790b7534980b5d51e897a0a2ad214f381805cae7ee468f19c20b408f",
+  "tree": "60e93e581c1378ef5e384bcd3ae0ac3c99ac652e",
+  "realMedia": false,
+  "parent": "83646262262411dd47541bcc9c1f95832ee82abd",
+  "files": [
+    {
+      "sha256": "ef1fa103ae3bcedef87bda5464f974c434dd58a70321b71db4b62c213662d569",
+      "path": "native/windows/capture/CaptureReferences.cs",
+      "bytes": 16952
+    },
+    {
+      "sha256": "1d8fe44f374d517a5da0d93e71f4675940ac4065b19440bfda0267fe86dd8f41",
+      "path": "native/windows/capture/CaptureReferences.Tests.cs",
+      "bytes": 8530
+    },
+    {
+      "sha256": "f2fde0b51edc1f60a51f084cce763f10ace6f57f8b164efe304db63b8d7775ff",
+      "path": "native/windows/capture/README.md",
+      "bytes": 5948
+    },
+    {
+      "sha256": "6a687cc6547268c833cd10b46b61790b943f52a24d4e77d2f355d8a50af952fa",
+      "path": "native/windows/capture/Build-Test.ps1",
+      "bytes": 835
+    }
+  ]
+}

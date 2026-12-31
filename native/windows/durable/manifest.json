@@ -1,0 +1,46 @@
+{
+  "productMounted": false,
+  "files": [
+    {
+      "sha256": "48f7205a4da8a795fd9a597131ded5321094b95b18f1e0669d0fa7790d4be09e",
+      "bytes": 27305,
+      "path": "native/windows/durable/EncryptedHistory.cs"
+    },
+    {
+      "sha256": "b5b919d1d866626d4d81cac489224535a4696fe45578278bbc0fb9a2a3474f75",
+      "bytes": 7071,
+      "path": "native/windows/durable/EncryptedHistory.Tests.cs"
+    },
+    {
+      "sha256": "6f69c51bb57311f0b891fe73633583700754d852ed4a63d3f9750643d3d9217d",
+      "bytes": 7665,
+      "path": "native/windows/durable/README.md"
+    },
+    {
+      "sha256": "658dd0572a37b92559016476a583f4369fbd50ae13d30803427caad6b03490e1",
+      "bytes": 1093,
+      "path": "native/windows/durable/Build-Test.ps1"
+    }
+  ],
+  "ntfsStorageTested": false,
+  "category": "durable encrypted history",
+  "optInDefault": false,
+  "tree": "60e93e581c1378ef5e384bcd3ae0ac3c99ac652e",
+  "nativeDependency": {
+    "blob": "4b0ff2244ca485543fd1f54728b8e070c1d38bcd",
+    "sha256": "cfd24c4a202806a6f67faaa433a452444d4afbd23c5e0d85e97d13b6b312382b",
+    "path": "native/windows/BloodyClipboard.cs"
+  },
+  "parentArchiveSha256": "faf4c1a1d6d0d129c3d1bcbb887952904e06dd2c3b0584c2d859012c280912f1",
+  "testPe": {
+    "bytes": 53248,
+    "sha256": "1eed7ef82d47bb154230efa884d0a585d4c5cb6ade42a5b70fec0e21558b256a"
+  },
+  "correction": "A3",
+  "schema": 1,
+  "tests": 57,
+  "parent": "83646262262411dd47541bcc9c1f95832ee82abd",
+  "job": "BLOODY-CLIPBOARD-DURABLE-HISTORY-A1",
+  "author": "Astra (OpenAI assistant; exact served model unknown)",
+  "dpapiInMemory": true
+}

@@ -18,3 +18,9 @@ A6 Python synthetic suite: 74 passed. Separate independent controls: six passed.
 ## Native Windows bridge A2
 
 [Exact review and setup](native/windows/README.md). Independent 26 synthetic tests, per user executable and Start menu verified. Actual synthetic native GUI passed on two Windows systems. Live capture, Win+V, encrypted durable history and media integration remain separate.
+
+## Reviewed feature adapters
+
+* [Metadata reference watcher](native/windows/capture/README.md): 66 author controls, independent source GO.
+* [Encrypted history](native/windows/durable/README.md): 57 author controls, independent source GO.
+Both require native integration, verified owner scope and actual acceptance.
