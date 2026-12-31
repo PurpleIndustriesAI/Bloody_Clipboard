@@ -1,0 +1,14 @@
+# Bloody Clipboard source wiki
+
+## Concepts
+
+* Catalog: one shared metadata retention and reference namespace for separate clipboard and media reducers.
+* Capture: detached typed event; scope and sequence are checked before namespace custody.
+* Observation: media reference with current grant and typed chronology; two matching observations can make a reference ready.
+* Retention: bounded metadata by age, count, size and image capacity; source objects and lifetime reference bindings remain untouched.
+* Current scope: fictional native receipt and grant evidence inputs, not a registered permission provider.
+* Experimental Blood: source and fixtures retained; compiler acceptance pending.
+
+## Verification
+
+A6 Python synthetic suite: 74 passed. Separate independent controls: six passed. Native systems and durable storage are outside this source preview.

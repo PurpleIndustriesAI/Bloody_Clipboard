@@ -1,0 +1,40 @@
+// Original synthetic fixtures; no clipboard or filesystem effects.
+fn fixture(kind: Kind, digest: str, sequence: u64, privacy: Privacy) -> Capture {
+    Capture { item: Item { kind, digest: digest.clone(), object_ref: if kind == Kind.Text { "text_object" } else { "other_object" }, bytes: 10,
+        icon_ref: "icon", thumbnail_ref: "thumbnail" }, privacy, native_receipt_verified: true, sequence }
+}
+const DIGEST: str = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+test "deduplicate within a kind and keep newest first" {
+    let empty = History {}
+    let first = capture(empty, fixture(Kind.Text, DIGEST, 1, Privacy.OrdinaryContent), 1, true)
+    let second = capture(first.history, fixture(Kind.Text, DIGEST, 2, Privacy.OrdinaryContent), 2, true)
+    assert(second.outcome == Outcome.Duplicate)
+    assert(second.history.entries.len() == 1)
+    assert(second.history.sequence == 2)
+}
+test "same digest across kinds remains separate" {
+    let first = capture(History {}, fixture(Kind.Text, DIGEST, 1, Privacy.OrdinaryContent), 1, true)
+    let second = capture(first.history, fixture(Kind.Image, DIGEST, 2, Privacy.OrdinaryContent), 2, true)
+    assert(second.history.entries.len() == 2)
+}
+test "privacy and stale input are denied without a new item" {
+    let uncertain = capture(History {}, fixture(Kind.Text, DIGEST, 1, Privacy.Unknown), 1, true)
+    assert(uncertain.outcome == Outcome.Denied)
+    let stale = capture(History {}, fixture(Kind.Image, DIGEST, 1, Privacy.OrdinaryContent), 2, true)
+    assert(stale.outcome == Outcome.Stale)
+    assert(stale.history.entries.len() == 0)
+}
+test "file and recording references keep small independent limits" {
+    assert(byte_cap(Kind.FileReference) == 8192)
+    assert(byte_cap(Kind.RecordingReference) == 8192)
+    assert(item_cap(Kind.Image) == 500)
+    assert(item_cap(Kind.Text) == 1000)
+}
+
+test "same opaque handle cannot represent another digest" {
+    let first = capture(History {}, fixture(Kind.Text, DIGEST, 1, Privacy.OrdinaryContent), 1, true)
+    let other = fixture(Kind.Text, "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", 2, Privacy.OrdinaryContent)
+    let next = capture(first.history, other, 2, true)
+    assert(next.outcome == Outcome.ReferenceConflict)
+    assert(next.history.entries.len() == 1)
+}

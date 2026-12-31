@@ -1,0 +1,136 @@
+// Original source, Astra. Blood 0.0.28. Pure in-memory metadata core.
+// Native capture, encrypted object receipt and digest are adapter inputs.
+@derive(Copy, Eq) pub enum Kind { Text, Image, FileReference, RecordingReference }
+@derive(Copy, Eq) pub enum Privacy { OrdinaryContent, Sensitive, Unknown }
+@derive(Copy, Eq) pub enum Outcome { Captured, Duplicate, Denied, Stale, Oversize, ReferenceConflict }
+
+pub struct Item {
+    kind: Kind
+    digest: str
+    object_ref: str
+    bytes: u64
+    icon_ref: str
+    thumbnail_ref: str
+}
+pub struct Capture {
+    item: Item
+    privacy: Privacy
+    native_receipt_verified: bool
+    sequence: u64
+    equivalent_to: str = ""
+    equivalence_verified: bool = false
+}
+pub struct History { entries: Vec<Item> = [], sequence: u64 = 0 }
+pub struct Update { history: History, outcome: Outcome }
+
+pub fn item_cap(kind: Kind) -> u64 {
+    match kind {
+        .Text => 1000
+        .Image => 500
+        .FileReference => 500
+        .RecordingReference => 500
+    }
+}
+pub fn byte_cap(kind: Kind) -> u64 {
+    match kind {
+        .Text => 262144
+        .Image => 16777216
+        .FileReference | .RecordingReference => 8192
+    }
+}
+fn hex_digest(value: str) -> bool {
+    if value.len() != 64 { return false }
+    for b in std.bytes.of_str(value) {
+        if !((b >= 48 && b <= 57) || (b >= 97 && b <= 102)) { return false }
+    }
+    true
+}
+fn opaque_ref(value: str, required: bool) -> bool {
+    if value.len() > 128 || (required && value.len() == 0) { return false }
+    for b in std.bytes.of_str(value) {
+        if !((b >= 48 && b <= 57) || (b >= 65 && b <= 90) ||
+             (b >= 97 && b <= 122) || b == 95 || b == 45) { return false }
+    }
+    true
+}
+fn valid_item(x: Item) -> bool {
+    hex_digest(x.digest) && opaque_ref(x.object_ref, true) &&
+    opaque_ref(x.icon_ref, false) && opaque_ref(x.thumbnail_ref, false) &&
+    x.bytes > 0 && x.bytes <= byte_cap(x.kind)
+}
+fn valid_history(h: History) -> bool {
+    if h.entries.len() > 2500 { return false }
+    let texts: u64 = 0
+    let images: u64 = 0
+    let files: u64 = 0
+    let recordings: u64 = 0
+    let total: u64 = 0
+    for i in 0..h.entries.len() {
+        let x = h.entries[i].clone()
+        if !valid_item(x) || x.bytes > 268435456 - total { return false }
+        total = total + x.bytes
+        match x.kind {
+            .Text => { texts = texts + 1 }
+            .Image => { images = images + 1 }
+            .FileReference => { files = files + 1 }
+            .RecordingReference => { recordings = recordings + 1 }
+        }
+        for j in 0..i {
+            if h.entries[j].object_ref == x.object_ref || (h.entries[j].kind == x.kind && h.entries[j].digest == x.digest) { return false }
+        }
+    }
+    texts <= 1000 && images <= 500 && files <= 500 && recordings <= 500
+}
+pub fn capture(h: History, c: Capture, current_sequence: u64, enabled: bool) -> Update {
+    if !enabled || c.privacy != .OrdinaryContent || !c.native_receipt_verified {
+        return Update { history: h.clone(), outcome: .Denied }
+    }
+    if c.sequence != current_sequence || c.sequence <= h.sequence {
+        return Update { history: h.clone(), outcome: .Stale }
+    }
+    let selected = c.item.clone()
+    if !valid_item(selected) {
+        return Update { history: h.clone(), outcome: .Oversize }
+    }
+    if !valid_history(h) { return Update { history: h.clone(), outcome: .Denied } }
+    if !opaque_ref(c.equivalent_to, false) { return Update { history: h.clone(), outcome: .ReferenceConflict } }
+    let canonical = selected.clone()
+    let duplicate = false
+    for prior in h.entries {
+        let same = prior.kind == selected.kind && prior.digest == selected.digest
+        let exact = same && prior.object_ref == selected.object_ref && prior.bytes == selected.bytes &&
+            prior.icon_ref == selected.icon_ref && prior.thumbnail_ref == selected.thumbnail_ref
+        if prior.object_ref == selected.object_ref && !exact {
+            return Update { history: h.clone(), outcome: .ReferenceConflict }
+        }
+        if same {
+            if !exact && !(prior.object_ref != selected.object_ref && prior.bytes == selected.bytes &&
+                c.equivalence_verified && c.equivalent_to == prior.object_ref) {
+                return Update { history: h.clone(), outcome: .ReferenceConflict }
+            }
+            canonical = prior.clone()
+            duplicate = true
+        }
+    }
+    if !duplicate && (c.equivalence_verified || c.equivalent_to.len() != 0) {
+        return Update { history: h.clone(), outcome: .ReferenceConflict }
+    }
+
+    let entries = Vec.new<Item>()
+    entries.push(canonical.clone())
+    let count: u64 = 1
+    let total: u64 = canonical.bytes
+    for item in h.entries {
+        if item.kind == selected.kind && item.digest == selected.digest {
+        } else {
+            if total <= 268435456 && item.bytes <= 268435456 - total &&
+                (item.kind != selected.kind || count < item_cap(selected.kind)) {
+                entries.push(item.clone())
+                total = total + item.bytes
+                if item.kind == selected.kind { count = count + 1 }
+            }
+        }
+    }
+    let outcome = if duplicate { Outcome.Duplicate } else { Outcome.Captured }
+    Update { history: History { entries, sequence: c.sequence }, outcome }
+}
