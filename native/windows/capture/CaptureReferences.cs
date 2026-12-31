@@ -24,7 +24,7 @@ namespace BloodyClipboard {
      return full;
    }
    internal static bool Segment(string s){if(String.IsNullOrEmpty(s)||s=="."||s==".."||s.Length>180||s.EndsWith(".")||s.EndsWith(" ")||s.IndexOfAny(new[]{'\\','/',':','*','?','"','<','>','|'})>=0||s.Any(Char.IsControl))return false;string first=s.Split('.')[0].ToUpperInvariant();return !new[]{"CON","PRN","AUX","NUL","COM1","COM2","COM3","COM4","COM5","COM6","COM7","COM8","COM9","LPT1","LPT2","LPT3","LPT4","LPT5","LPT6","LPT7","LPT8","LPT9"}.Contains(first);}
-   internal static bool Media(CaptureProvider p,string name){if(!Segment(name))return false;string ext=Path.GetExtension(name).ToLowerInvariant();return p==CaptureProvider.Steam?new[]{".png",".jpg",".jpeg",".mp4",".webm"}.Contains(ext):new[]{".mp4",".mov",".mkv",".webm"}.Contains(ext);}
+   internal static bool Media(CaptureProvider p,string name){if(!Enum.IsDefined(typeof(CaptureProvider),p)||!Segment(name))return false;string ext=Path.GetExtension(name).ToLowerInvariant();return new[]{".png",".jpg",".jpeg",".mp4",".webm"}.Contains(ext)||(p==CaptureProvider.Medal&&new[]{".mov",".mkv"}.Contains(ext));}
    internal static string Kind(string name){string ext=Path.GetExtension(name).ToLowerInvariant();return new[]{".jpg",".jpeg",".png"}.Contains(ext)?"Screenshot":"Video reference";}
  }
  internal sealed class FileMeta {
@@ -91,6 +91,16 @@ namespace BloodyClipboard {
      if(changed>0&&!rescanPending)Status="Local metadata observed; provider completion unverified";return changed;
    }
    internal CaptureReference[] Find(CaptureProvider? provider,string game,DateTime since,bool includeMissing){if(disposed||since.Kind!=DateTimeKind.Utc)return new CaptureReference[0];lock(gate){if(overflow){Status="Watcher coverage incomplete; authorize rescan";return new CaptureReference[0];}}if(!reader.CurrentRoot()){RootHeld();return new CaptureReference[0];}lock(gate){if(overflow||rescanPending){Status=overflow?"Watcher coverage incomplete; authorize rescan":rescanFailed?"Rescan held; exact metadata unavailable":"Rescan pending validation";return new CaptureReference[0];}return rows.Values.Where(x=>!x.Held&&!queued.Contains(x.Name)&&!pending.ContainsKey(x.Name)&&(!provider.HasValue||x.Provider==provider.Value)&&(String.IsNullOrEmpty(game)||String.Equals(x.Game,game,StringComparison.OrdinalIgnoreCase))&&x.FileModified>=since&&(includeMissing||!x.Missing)).OrderByDescending(x=>x.FileModified).ThenBy(x=>x.Identity,StringComparer.Ordinal).ToArray();}}
+   // Exact point-in-time metadata read for explicit path use; never opens or reads media payload.
+   private bool Listed(CaptureReference r){CaptureReference current;return !disposed&&!overflow&&!rescanPending&&!r.Missing&&!r.Held&&r.Revision==grant.Revision&&r.Provider==grant.Provider&&r.Game==grant.Game&&!queued.Contains(r.Name)&&!pending.ContainsKey(r.Name)&&rows.TryGetValue(r.Identity,out current)&&!current.Missing&&!current.Held&&current.Name==r.Name&&current.OriginalBytes==r.OriginalBytes&&current.FileModified==r.FileModified;}
+   internal bool ValidateCurrent(CaptureReference r){
+     if(r==null||!CapturePaths.Media(grant.Provider,r.Name))return false;long before;
+     lock(gate){if(!Listed(r))return false;before=eventRevision;}
+     FileMeta m;ProbeState state;try{if(!reader.CurrentRoot()){RootHeld();return false;}state=reader.Probe(r.Name,out m);if(state==ProbeState.RootHeld||!reader.CurrentRoot()){RootHeld();return false;}}catch{Overflow();return false;}
+     lock(gate){if(before!=eventRevision||!Listed(r))return false;
+       if(state!=ProbeState.Ready||m==null||m.Key!=r.Identity||m.Name!=r.Name||m.Bytes!=r.OriginalBytes||m.Modified!=r.FileModified){Notify(r.Name);return false;}
+       return true;}
+   }
    public void Dispose(){lock(gate){disposed=true;queued.Clear();versions.Clear();rescanNames.Clear();}pending.Clear();rows.Clear();reader.Dispose();}
  }
  internal sealed class NativeCaptureWatcher:IDisposable {
