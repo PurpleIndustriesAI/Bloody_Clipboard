@@ -3,7 +3,7 @@ Bloody Clipboard: Blood-based clipboard history and media reference project
 
 ## Native Windows development build
 
-[Windows bridge setup, verification and limitations](native/windows/README.md). An actual unsigned native Windows Forms executable has been compiled and installed for a user with a verified Start menu shortcut. The independent synthetic suite passed 26 tests. Real clipboard operation and Win+V replacement remain under qualification. Capture and shortcuts are off by default. The native bridge currently uses C#; the separate Blood runtime modules are preserved.
+[Windows bridge setup, verification and limitations](native/windows/README.md). An actual unsigned native Windows Forms executable has been compiled and installed for a user with a verified Start menu shortcut. The independent synthetic suite passed 26 tests. Actual synthetic GUI acceptance passed on two Windows systems, including the installed executable, with capture, copy and shortcut controls disabled. Real clipboard operation and Win+V replacement remain under qualification. Capture and shortcuts are off by default. The native bridge currently uses C#; the separate Blood runtime modules are preserved.
 
 ## v0.1.0 preview.1
 

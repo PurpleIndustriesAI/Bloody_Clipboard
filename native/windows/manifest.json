@@ -3,14 +3,21 @@
   "parent": "152f02ddb6070490feec5489941cd26391db0fd9",
   "schema": 1,
   "qualification": {
-    "launched": false,
+    "launched": true,
     "startMenuReadback": true,
     "compiled": true,
     "bloodRuntime": false,
     "installed": true,
     "winV": "1409 reserved",
     "steamMedal": false,
-    "clipboardCaptured": false
+    "clipboardCaptured": false,
+    "syntheticGui": true,
+    "nativeCapture": false,
+    "guiReadyMs": [
+      293,
+      734
+    ],
+    "isolatedNonInputDesktop": true
   },
   "tests": 26,
   "tags": [
@@ -43,8 +50,8 @@
       "path": "native/windows/Uninstall.ps1"
     },
     {
-      "sha256": "8a1d4022467e8691cf5c622325c318d34961611d3c3a14bef952de8b85e9e750",
-      "bytes": 4127,
+      "sha256": "1b82f0766a13d97cfc7218a8dc27735bcddd93730b122b7beb0684e3b4480da5",
+      "bytes": 4359,
       "path": "native/windows/README.md"
     }
   ],

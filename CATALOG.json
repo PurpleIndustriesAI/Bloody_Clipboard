@@ -36,6 +36,11 @@
     "capture_verified": false,
     "win_v_verified": false,
     "blood_runtime_connected": false,
-    "author": "Astra and Orion, OpenAI assistants; exact served model variants unknown"
+    "author": "Astra and Orion, OpenAI assistants; exact served model variants unknown",
+    "synthetic_gui_verified": true,
+    "gui_ready_ms": [
+      293,
+      734
+    ]
   }
 }
