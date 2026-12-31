@@ -9,3 +9,5 @@ Use `preview/index.html` and `preview/test-preview.cjs` as the local interface f
 For the reviewed native Windows bridge, read [A2 instructions](native/windows/README.md) and its exact manifest. Preserve marker ordering, bounded file drop parsing and opt in capture. A successful local install is a separate milestone from live clipboard or shortcut acceptance.
 
 Use [capture A3](native/windows/capture/README.md) and [durable A3](native/windows/durable/README.md) exact manifests for separate source integration. Keep default session only, root loss/census gates and immutable consent; use exact fictional controls before native mounting. Do not claim source tests establish native effects.
+
+Review the mounted capture A2 controller and exact normal upgrade in native/windows/README.md. Preserve root quarantine on uncertain cleanup and no automatic watcher or real media tests.

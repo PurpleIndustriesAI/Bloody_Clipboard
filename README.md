@@ -3,11 +3,11 @@ Bloody Clipboard: Blood-based clipboard history and media reference project
 
 ## Native Windows development build
 
-[Windows bridge setup, verification and limitations](native/windows/README.md). An actual unsigned native Windows Forms executable has been compiled and installed for a user with a verified Start menu shortcut. The independent synthetic suite passed 26 tests. Actual synthetic GUI acceptance passed on two Windows systems, including the installed executable, with capture, copy and shortcut controls disabled. Real clipboard operation and Win+V replacement remain under qualification. Capture and shortcuts are off by default. The native bridge currently uses C#; the separate Blood runtime modules are preserved.
+[Windows bridge setup, verification and limitations](native/windows/README.md). An actual unsigned native Windows Forms executable has been compiled and installed for a user with a verified Start menu shortcut. The 0.1.1.1 development build adds mounted recording source controls and retains the exact previous package for rollback. The independent synthetic suite passed 26 tests. Actual synthetic GUI acceptance passed on two Windows systems, including the installed executable, with capture, copy and shortcut controls disabled. Real clipboard operation and Win+V replacement remain under qualification. Capture and shortcuts are off by default. The native bridge currently uses C#; the separate Blood runtime modules are preserved.
 
 ## Reviewed Windows feature adapters
 
-- [Steam and Medal reference watcher](native/windows/capture/README.md): 66 author fixture controls, including disposable native watcher events. Independent source review passed; only approved folder metadata and references, no media copies. Not yet mounted into the application.
+- [Steam and Medal reference watcher](native/windows/capture/README.md): 66 author fixture controls, including disposable native watcher events. Independent source review passed; only approved folder metadata and references, no media copies. Mounted into the actual Windows 0.1.1.1 development build. The per user upgrade and Start menu were verified; real recording capture remains under qualification.
 - [Encrypted durable history](native/windows/durable/README.md): 57 author fixture controls, including actual in-memory Windows DPAPI roundtrip. Independent source review passed; opt-in history, scope, retention and uncertainty fences. Actual protected NTFS storage and application integration remain open.
 
 ## Windows shortcut qualification

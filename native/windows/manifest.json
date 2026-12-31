@@ -1,8 +1,6 @@
 {
-  "version": "0.1.0",
-  "parent": "152f02ddb6070490feec5489941cd26391db0fd9",
-  "schema": 1,
-  "qualification": {
+  "parent": "e0efd37d2b9c043adedb5c45d4713c67406818c4",
+  "previousQualification": {
     "launched": true,
     "startMenuReadback": true,
     "compiled": true,
@@ -19,48 +17,99 @@
     ],
     "isolatedNonInputDesktop": true
   },
-  "tests": 26,
+  "correction": "A2",
+  "assemblyVersion": "0.1.1.1",
+  "preimages": {
+    "native/windows/Install.ps1": "be4aa6a755765a34f4d7bda9b318d2753c686f82",
+    "native/windows/BloodyClipboard.cs": "4b0ff2244ca485543fd1f54728b8e070c1d38bcd",
+    "native/windows/manifest.json": "e2feee87e2285994126a811634ca5a125dc694dc",
+    "native/windows/Uninstall.ps1": "1fe606deec68d00515786ce2da640e6fde1dd1ec",
+    "native/windows/README.md": "479d8239ec888b71347e7e428f3787f3f9456462",
+    "native/windows/Build.ps1": "352c802c6d201c95f0c5840fb38ae732e34f48c5"
+  },
+  "previousVersion": "0.1.0",
+  "category": "native windows bridge",
+  "parentArchiveSha256": "235f645eac921fad7d67d4ca3b13877f1ee786ae64377a011053bf9b6fd762c3",
+  "reviewPe": {
+    "signed": false,
+    "bytes": 61952,
+    "sha256": "1838b8fe35e221a0953f71c5cfe821916a2ae3e6c18ffecfa19eb137fdc8808a"
+  },
+  "tree": "3bed0c4689ad06f3946098876320090440a5bc1b",
+  "watcherDependency": {
+    "path": "native/windows/capture/CaptureReferences.cs",
+    "blob": "062e027c1841b8fb29f2ace1adf089e9a34b8202",
+    "sha256": "ef1fa103ae3bcedef87bda5464f974c434dd58a70321b71db4b62c213662d569"
+  },
+  "schema": 1,
+  "files": [
+    {
+      "bytes": 29210,
+      "path": "native/windows/BloodyClipboard.cs",
+      "sha256": "2dbe85fe7bb57fe9143b047313aa14fe13faef8a48eb0f8300c7e6f566726d75"
+    },
+    {
+      "bytes": 2170,
+      "path": "native/windows/Build.ps1",
+      "sha256": "decfda706b3078443a74b9f41d404ac46ab7fa164e40200ec06515081612b4d6"
+    },
+    {
+      "bytes": 1696,
+      "path": "native/windows/Install.ps1",
+      "sha256": "07cde868c7a4c6c0621054ee7f0d91f2d4b93752bc285b6c9337f9c63d0c17db"
+    },
+    {
+      "bytes": 1228,
+      "path": "native/windows/Uninstall.ps1",
+      "sha256": "20cc64bf65bedcd58399c32d9379f4f45135a88a1774d9b4e3571f4fb4008599"
+    },
+    {
+      "bytes": 8292,
+      "path": "native/windows/README.md",
+      "sha256": "645fa488df34159dfc7e82360df69bc9b77e1bcfd3db54828c1da91286987b3f"
+    },
+    {
+      "bytes": 12676,
+      "path": "native/windows/capture/CaptureSources.cs",
+      "sha256": "d6746717693bf27480fda130a0b28f8df6142b073bf6ca9e9801ef83827e3cd6"
+    },
+    {
+      "bytes": 7321,
+      "path": "native/windows/capture/CaptureSources.Tests.cs",
+      "sha256": "ced70df1bf360e7405df054c5e598e791b4d2c8687c604b0a625159e06739b89"
+    }
+  ],
+  "job": "BLOODY-CLIPBOARD-CAPTURE-INTEGRATION-A1",
+  "version": "0.1.1 review A2",
+  "qualification": {
+    "controllerTests": 56,
+    "durableMounted": false,
+    "watcherTests": 66,
+    "clipboardCaptured": false,
+    "integratedCaptureSource": true,
+    "nativeCleanupFaultTested": false,
+    "bloodRuntime": false,
+    "syntheticDisposableWatcher": true,
+    "compiled": true,
+    "launched": false,
+    "winV": "unchanged",
+    "clipboardTests": 26,
+    "installed": true,
+    "realMedia": false,
+    "startMenuVerified": true,
+    "oldExactRollbackPreserved": true,
+    "independentSourceInstallerReview": true,
+    "independentNativeTest": false
+  },
   "tags": [
     "clipboard",
     "windows",
+    "steam",
+    "medal",
+    "metadata only",
     "privacy",
-    "session only",
-    "blood bridge"
+    "cleanup custody"
   ],
-  "correction": "A2",
-  "files": [
-    {
-      "sha256": "cfd24c4a202806a6f67faaa433a452444d4afbd23c5e0d85e97d13b6b312382b",
-      "bytes": 25305,
-      "path": "native/windows/BloodyClipboard.cs"
-    },
-    {
-      "sha256": "0577e5c44835e1d2b67898802fef4845bffd91fab2c30d5539f162583a3a8d8d",
-      "bytes": 996,
-      "path": "native/windows/Build.ps1"
-    },
-    {
-      "sha256": "d9a89463f98f905114326b1e6fd913b1714480e9f40ccbdaf4343843da9668cf",
-      "bytes": 1696,
-      "path": "native/windows/Install.ps1"
-    },
-    {
-      "sha256": "6f6e5a30cb457465daf79c2c65867af246b93a4f6f8b66e55224f2fd1dcd7cd3",
-      "bytes": 1228,
-      "path": "native/windows/Uninstall.ps1"
-    },
-    {
-      "sha256": "1b82f0766a13d97cfc7218a8dc27735bcddd93730b122b7beb0684e3b4480da5",
-      "bytes": 4359,
-      "path": "native/windows/README.md"
-    }
-  ],
-  "job": "BLOODY-CLIPBOARD-WINDOWS-NATIVE-A1",
-  "category": "native windows bridge",
-  "reviewPe": {
-    "sha256": "95d0dede58c1f453aca8e89ba55910ac61316bcd2138124d98be2fb39af0c842",
-    "bytes": 28160,
-    "signed": false
-  },
-  "author": "Astra (OpenAI assistant; exact served model unknown)"
+  "author": "Astra (OpenAI assistant; exact served model unknown)",
+  "publicationParent": "ee62872dbbedbfbe889885d0c7773d396e46de64"
 }

@@ -47,8 +47,11 @@
         "path": "native/windows/capture/README.md",
         "source_review": "pass",
         "author_tests": 66,
-        "mounted": false,
-        "real_media_tested": false
+        "mounted": true,
+        "real_media_tested": false,
+        "author_integration_tests": 56,
+        "installed": true,
+        "independent_source_installer_review": true
       },
       "durable": {
         "path": "native/windows/durable/README.md",
@@ -64,6 +67,8 @@
       "source_review": "pass",
       "native_qualification": false,
       "mounted": false
-    }
+    },
+    "installed_version": "0.1.1.1",
+    "latest_build_gui_verified": false
   }
 }
