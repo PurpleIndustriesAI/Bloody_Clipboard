@@ -19,3 +19,8 @@
 * Verified source preview
   * Linux Blood compiler and pure adapter
   * Local browser interface and setup
+
+* Native Windows A2
+  * Actual executable and Start menu verified
+  * Capture and shortcuts off by default
+  * Separate live acceptance and Blood integration

@@ -1,0 +1,59 @@
+{
+  "version": "0.1.0",
+  "parent": "152f02ddb6070490feec5489941cd26391db0fd9",
+  "schema": 1,
+  "qualification": {
+    "launched": false,
+    "startMenuReadback": true,
+    "compiled": true,
+    "bloodRuntime": false,
+    "installed": true,
+    "winV": "1409 reserved",
+    "steamMedal": false,
+    "clipboardCaptured": false
+  },
+  "tests": 26,
+  "tags": [
+    "clipboard",
+    "windows",
+    "privacy",
+    "session only",
+    "blood bridge"
+  ],
+  "correction": "A2",
+  "files": [
+    {
+      "sha256": "cfd24c4a202806a6f67faaa433a452444d4afbd23c5e0d85e97d13b6b312382b",
+      "bytes": 25305,
+      "path": "native/windows/BloodyClipboard.cs"
+    },
+    {
+      "sha256": "0577e5c44835e1d2b67898802fef4845bffd91fab2c30d5539f162583a3a8d8d",
+      "bytes": 996,
+      "path": "native/windows/Build.ps1"
+    },
+    {
+      "sha256": "d9a89463f98f905114326b1e6fd913b1714480e9f40ccbdaf4343843da9668cf",
+      "bytes": 1696,
+      "path": "native/windows/Install.ps1"
+    },
+    {
+      "sha256": "6f6e5a30cb457465daf79c2c65867af246b93a4f6f8b66e55224f2fd1dcd7cd3",
+      "bytes": 1228,
+      "path": "native/windows/Uninstall.ps1"
+    },
+    {
+      "sha256": "8a1d4022467e8691cf5c622325c318d34961611d3c3a14bef952de8b85e9e750",
+      "bytes": 4127,
+      "path": "native/windows/README.md"
+    }
+  ],
+  "job": "BLOODY-CLIPBOARD-WINDOWS-NATIVE-A1",
+  "category": "native windows bridge",
+  "reviewPe": {
+    "sha256": "95d0dede58c1f453aca8e89ba55910ac61316bcd2138124d98be2fb39af0c842",
+    "bytes": 28160,
+    "signed": false
+  },
+  "author": "Astra (OpenAI assistant; exact served model unknown)"
+}

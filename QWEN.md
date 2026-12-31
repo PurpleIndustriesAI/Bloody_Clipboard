@@ -5,3 +5,5 @@ Use the exact reviewed A6 Python reducer as the behavior reference. Validate det
 Run the 74 tracked synthetic tests after each change. The additional independent controls are reported in README. Preserve the reviewed Blood source, package and adapter. Linux Blood 0.0.28 offline checks and 12 VM tests passed; Windows exFAT database lock refused the VM tests. Native receipt verification, durable reference custody, protected owner controls and real adapters require separate implementation and acceptance. Do not read real clipboard or media in source tests.
 
 Use `preview/index.html` and `preview/test-preview.cjs` as the local interface fixture. The preview is not a native installer.
+
+For the reviewed native Windows bridge, read [A2 instructions](native/windows/README.md) and its exact manifest. Preserve marker ordering, bounded file drop parsing and opt in capture. A successful local install is a separate milestone from live clipboard or shortcut acceptance.

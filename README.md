@@ -1,6 +1,10 @@
 # Bloody_Clipboard
 Bloody Clipboard: Blood-based clipboard history and media reference project
 
+## Native Windows development build
+
+[Windows bridge setup, verification and limitations](native/windows/README.md). An actual unsigned native Windows Forms executable has been compiled and installed for a user with a verified Start menu shortcut. The independent synthetic suite passed 26 tests. Real clipboard operation and Win+V replacement remain under qualification. Capture and shortcuts are off by default. The native bridge currently uses C#; the separate Blood runtime modules are preserved.
+
 ## v0.1.0 preview.1
 
 An original experimental clipboard history and media reference metadata reducer. It separates clipboard metadata from Steam and Medal media references, applies retention and capacity controls, and checks scoped evidence before querying the shared reference namespace.

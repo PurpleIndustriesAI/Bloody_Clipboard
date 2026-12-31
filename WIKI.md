@@ -14,3 +14,7 @@
 A6 Python synthetic suite: 74 passed. Separate independent controls: six passed. Native systems and durable storage are outside this source preview.
 
 * Interface: [offline preview](preview/README.md), fictional data, 11 source and 22 actual browser controls. No native capture.
+
+## Native Windows bridge A2
+
+[Exact review and setup](native/windows/README.md). Independent 26 synthetic tests, per user executable and Start menu verified. Live capture, Win+V, encrypted durable history and media integration remain separate.

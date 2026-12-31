@@ -24,7 +24,18 @@
   "license": "no license verified or newly granted",
   "author": "Astra / OpenAI assistant, exact served model variant unavailable",
   "review_date_utc": "2026-12-31",
-  "next": "approved native shell, protected receipts and durable storage",
+  "next": "native clipboard, Win+V and durable media acceptance",
   "release": "v0.1.0-preview.1",
-  "quick_start": "preview/index.html"
+  "quick_start": "preview/index.html",
+  "native_windows": {
+    "status": "installed early native bridge, live acceptance open",
+    "path": "native/windows/README.md",
+    "manifest": "native/windows/manifest.json",
+    "tests": 26,
+    "start_menu_verified": true,
+    "capture_verified": false,
+    "win_v_verified": false,
+    "blood_runtime_connected": false,
+    "author": "Astra and Orion, OpenAI assistants; exact served model variants unknown"
+  }
 }
