@@ -1,0 +1,3 @@
+# Implementation notes for Qwen 4 35B
+
+Use the original reviewed A5 source and exact pinned parent. Build synthetic tests with the existing compiler using the build script; confirm 290 assertions, no hook or native input. Optional qualification compilation remains build only. Keep the default off, consent, point-in-time permit checks, narrow state, no general event collection, cleanup and native acceptance separate. Never automate physical input or enable a hook on the owner's normal session. Before integration, independently review exact source and release signatures, same-input tests and rollback. Remove only the dedicated qualification directory to reverse this source overlay.

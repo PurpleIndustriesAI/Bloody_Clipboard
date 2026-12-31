@@ -10,6 +10,10 @@ Bloody Clipboard: Blood-based clipboard history and media reference project
 - [Steam and Medal reference watcher](native/windows/capture/README.md): 66 author fixture controls, including disposable native watcher events. Independent source review passed; only approved folder metadata and references, no media copies. Not yet mounted into the application.
 - [Encrypted durable history](native/windows/durable/README.md): 57 author fixture controls, including actual in-memory Windows DPAPI roundtrip. Independent source review passed; opt-in history, scope, retention and uncertainty fences. Actual protected NTFS storage and application integration remain open.
 
+## Windows shortcut qualification
+
+[Win+V developer qualification source](native/windows/qualification/winv/README.md) passed 290 independent synthetic controls. The optional fixture is off by default, excluded from the normal application build and not installed or launched. The actual Windows shortcut still requires separate isolated native acceptance.
+
 ## v0.1.0 preview.1
 
 An original experimental clipboard history and media reference metadata reducer. It separates clipboard metadata from Steam and Medal media references, applies retention and capacity controls, and checks scoped evidence before querying the shared reference namespace.

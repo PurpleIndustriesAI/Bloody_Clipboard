@@ -24,3 +24,5 @@ A6 Python synthetic suite: 74 passed. Separate independent controls: six passed.
 * [Metadata reference watcher](native/windows/capture/README.md): 66 author controls, independent source GO.
 * [Encrypted history](native/windows/durable/README.md): 57 author controls, independent source GO.
 Both require native integration, verified owner scope and actual acceptance.
+
+* [Win+V developer qualification](native/windows/qualification/winv/README.md): 290 independent synthetic controls. Native keyboard behavior and integration are open.
