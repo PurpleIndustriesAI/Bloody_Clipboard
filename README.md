@@ -45,3 +45,8 @@ The public repository does not currently provide a software license. No addition
 See QWEN.md, WIKI.md, MIND_MAP.md and CATALOG.json for implementation and review guidance.
 
 Source authorship: Astra and OpenAI assistant workers, exact served model variants unavailable. Source review and synthetic execution: independent Astra worker, exact served model variant unavailable. Review date: December 31, 2026 UTC.
+
+
+## Windows 0.1.2.0 prerelease
+
+See [native Windows package instructions](native/windows/RELEASE_0120.md) and [current verification and limitations](native/windows/README.md#0120-windows-prerelease). Exact compact source reviewed, 613 native synthetic controls and 11 upgrade controls passed. Visual approved and the exact version installed in an authorized native session. Win+V startup persistence and physical Start behavior remain open. The package is unsigned; this prerelease is separate from the experimental Blood runtime.

@@ -1,0 +1,12 @@
+PASS refusal: wrong source hash
+PASS refusal: wrong target hash
+PASS refusal: wrong link hash
+PASS refusal: existing backup no overwrite
+PASS refusal: missing link backup during rollback
+PASS refusal paths preserve target, link and staging
+PASS exact same-volume atomic synthetic upgrade and link snapshot
+PASS refusal: duplicate upgrade rejected
+PASS exact atomic synthetic rollback; both backups and untouched original link preserved
+PASS refusal: duplicate rollback rejected
+PASS fictional unique mutex owner and second-instance refusal
+PASS 11 isolated fixture controls; no installed files, Start shortcut, user history, registry or process touched

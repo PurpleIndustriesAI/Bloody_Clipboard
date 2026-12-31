@@ -68,8 +68,8 @@
       "native_qualification": false,
       "mounted": false
     },
-    "installed_version": "0.1.1.1",
-    "latest_build_gui_verified": false,
+    "installed_version": "0.1.2.0",
+    "latest_build_gui_verified": true,
     "compact_ui_a16_review": {
       "job": "BLOODY-CLIPBOARD-COMPACT-UI-A1.6",
       "status": "reviewed_source_only_trial_candidate",
@@ -83,6 +83,26 @@
       "independent_source_review": true,
       "actual_native_acceptance": false,
       "release_published": false
+    },
+    "release_0120": {
+      "job": "BLOODY-CLIPBOARD-WINDOWS-PRERELEASE-0120",
+      "visual_approved": true,
+      "guide": "native/windows/RELEASE_0120.md",
+      "actual_outside_click_accepted": false,
+      "status": "reviewed_package_aligned",
+      "installed": true,
+      "actual_tray_accepted": false,
+      "exe_sha256": "d02562bc79f6dd6509d0c0aaa2077790fbc2239bb11bf35de3c5cecee703b669",
+      "actual_media_accepted": false,
+      "tag": "v0.1.2.0-windows.1",
+      "manifest": "native/windows/manifest.json",
+      "archive_sha256": "f7c80eb0ce9389e88706b4ccbcf1f1626962b2d15e7fbcc5b806f13bfba9de26",
+      "release_publication": "verify GitHub prerelease receipt",
+      "upgrade_synthetic": 11,
+      "physical_winv_accepted": false,
+      "unsigned": true,
+      "actual_startup_persistence": false,
+      "synthetic_native": 613
     }
   }
 }

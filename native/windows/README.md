@@ -42,3 +42,10 @@ Astra OpenAI assistant, exact served revision unavailable, prepared the reviewed
 ## Compact interface A1.6 source review
 
 See [reviewed candidate and limitations](COMPACT_UI_A16.md) and [dedicated review manifest](manifest-compact-a16.json). Assembly 0.1.2.0 has independently reviewed source and isolated native fixture evidence; matching installer and release metadata remain separate. Existing release scripts still identify the prior executable. No application installation, live capture or physical shortcut is implied by this review branch.
+
+
+## 0.1.2.0 Windows prerelease
+
+See [exact package instructions](RELEASE_0120.md), [package manifest](manifest.json), [native tests](RELEASE_0120_NATIVE_TESTS.txt) and [upgrade tests](RELEASE_0120_UPGRADE_TESTS.txt). The exact reviewed Windows package is unsigned, SHA256 F7C80EB0CE9389E88706B4CCBCF1F1626962B2D15E7FBCC5B806F13BFBA9DE26; executable SHA256 D02562BC79F6DD6509D0C0AAA2077790FBC2239BB11BF35DE3C5CECEE703B669. Package-stage manifest and package documentation remain immutable historical records. Subsequent owner-approved ordinary installation of this exact version was verified on December 31 2026 UTC and the compact visual was approved. The startup enable request failed to persist; physical Win+V and residual Windows Start menu behavior remain open. No claim that live media, capture, outer click hiding or shell tray behavior passed. No OS resize grip in this borderless design. Separate native acceptance and rollback remain required; never silently retry uncertain effects. The previous exact 0.1.1.4 package manifest is retained at manifest-0.1.1.4.json. No main branch merge implied.
+
+Qwen 4 35B: verify exact current executable and source, use matching ordinary upgrade or rollback, retain old binary and unchanged shortcut, run fictional controls first, then separately test owner-selected native Win+V startup and physical chord. Keep user data out of source and release notes.

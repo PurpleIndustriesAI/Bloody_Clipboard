@@ -15,3 +15,8 @@ Review the mounted capture A2 controller and exact normal upgrade in native/wind
 ## Compact Windows review A1.6
 
 Use [compact source and verification](native/windows/COMPACT_UI_A16.md) and its dedicated source review manifest. Preserve the existing runtime permissions, session history, exact prior binary and matching release metadata. Review actual isolated native UI, then verify current physical shortcut and clipboard behavior independently. Do not treat the existing previous installer as a candidate installer or mark source review as native completion.
+
+
+## Windows release 0.1.2.0
+
+Use [exact package instructions](native/windows/RELEASE_0120.md) and current manifest; preserve previous 0.1.1.4 rollback. Test startup preference and physical Win+V separately, with owner scope and no uncertain replay. Do not substitute source or synthetic results for native acceptance.

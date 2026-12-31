@@ -29,3 +29,10 @@
   * Scoped media references, bounded census and event generations
   * Exact consent, encrypted snapshot and durable unknown-write fence
   * Native mounting and acceptance remain separate
+
+
+* Windows 0.1.2.0 prerelease
+  * Exact source and executable, package manifest and rollback
+  * Compact interface approved and installed
+  * Startup persistence and physical Win+V acceptance open
+  * Separate media, capture and shell tray acceptance

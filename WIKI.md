@@ -26,3 +26,8 @@ A6 Python synthetic suite: 74 passed. Separate independent controls: six passed.
 The watcher is mounted in the installed 0.1.1.1 development build; live owner-scoped recording acceptance and the encrypted history mount remain open.
 
 * [Win+V developer qualification](native/windows/qualification/winv/README.md): 290 independent synthetic controls. Native keyboard behavior and integration are open.
+
+
+## Windows 0.1.2.0 review and prerelease
+
+[Package instructions](native/windows/RELEASE_0120.md), [exact manifest](native/windows/manifest.json), [current status](native/windows/README.md#0120-windows-prerelease). Compact visual approved and exact version installed; startup and physical Win+V remain open. Unsigned Windows native bridge. Blood runtime separate.
