@@ -1,5 +1,5 @@
 $ErrorActionPreference='Stop'
-$expected='489D660F8149293CD6D2CB6EA5627D4A05954BC48FA39CB5863182B7814B72DC'
+$expected='6E2077FE432362B9CBBADE35B72F4CB2358C765186A164A6F78AE11A3FB41F6B'
 $src=Join-Path $PSScriptRoot 'BloodyClipboard.exe'
 if((Get-FileHash -LiteralPath $src).Hash -ne $expected){throw 'Review build hash mismatch'}
 $base=[Environment]::GetFolderPath('LocalApplicationData')

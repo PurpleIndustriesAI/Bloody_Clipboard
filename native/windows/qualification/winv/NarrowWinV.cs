@@ -19,6 +19,9 @@ namespace BloodyClipboard {
    // A4: bind the entire observed physical chord to one admitted foreground generation.
    // A5: injected relevant state is separate from physical state. Only its exact injected release clears its bit.
    private static int Relevant(uint key){if(key==0x5b)return 512;if(key==0x5c)return 1024;if(key==0x56)return 2048;return Mod(key);}
+   internal static bool RelevantKey(uint key){return Relevant(key)!=0;}
+   internal static bool ShouldTrack(bool held,uint key){return held||RelevantKey(key);}
+   internal bool Tracking(){return Held();}
    internal bool Step(uint key,bool down,bool injected,long current,Func<bool> notify){
      if(faulted)return false;
      bool held=Held();
@@ -71,10 +74,16 @@ namespace BloodyClipboard {
  // A2 product startup: a failed attempt settles cleanup once and reports its custody.
  internal enum HookStartResult { CleanupHeld=0, UnavailableClean=1, Active=2 }
  internal static class HookStartup {
+   internal static bool WorkerActive(bool enabled,bool stopped,bool alive,bool hookPresent){return enabled&&!stopped&&alive&&hookPresent;}
    internal static HookStartResult Settle(bool active,Func<bool> cleanup){
      if(active)return HookStartResult.Active;
      try{return cleanup!=null&&cleanup()?HookStartResult.UnavailableClean:HookStartResult.CleanupHeld;}catch{return HookStartResult.CleanupHeld;}
    }
+ }
+ // Shortcut eligibility is independent from clipboard producer trust. No executable path or key history is retained.
+ internal static class ShortcutForeground {
+   internal static bool Admit(bool normalDesktop,bool ordinaryIntegrity,IntPtr window,uint pid,long creation){return normalDesktop&&ordinaryIntegrity&&window!=IntPtr.Zero&&pid>0&&creation>0;}
+   internal static bool Same(IntPtr window,uint pid,long creation,IntPtr currentWindow,uint currentPid,long currentCreation){return window!=IntPtr.Zero&&window==currentWindow&&pid>0&&pid==currentPid&&creation>0&&creation==currentCreation;}
  }
  internal sealed class NarrowWinV:IDisposable {
    internal const int NotifyMessage=0x8001;
@@ -101,44 +110,50 @@ namespace BloodyClipboard {
    [DllImport("kernel32.dll",CharSet=CharSet.Unicode)]private static extern IntPtr GetModuleHandle(string module);
    [DllImport("kernel32.dll",SetLastError=true)]private static extern IntPtr OpenProcess(uint access,bool inherit,uint pid);
    [DllImport("kernel32.dll")]private static extern bool CloseHandle(IntPtr h);
+   [DllImport("kernel32.dll")]private static extern uint WaitForSingleObject(IntPtr handle,uint milliseconds);
+   [DllImport("kernel32.dll",SetLastError=true)]private static extern bool GetProcessTimes(IntPtr process,out long creation,out long exit,out long kernel,out long user);
    [DllImport("advapi32.dll",SetLastError=true)]private static extern bool OpenProcessToken(IntPtr process,uint access,out IntPtr token);
    [DllImport("advapi32.dll",SetLastError=true)]private static extern bool GetTokenInformation(IntPtr token,int klass,IntPtr data,uint length,out uint needed);
    [DllImport("advapi32.dll")]private static extern IntPtr GetSidSubAuthorityCount(IntPtr sid);
    [DllImport("advapi32.dll")]private static extern IntPtr GetSidSubAuthority(IntPtr sid,uint index);
-   private sealed class Permit{internal readonly IntPtr Window;internal readonly uint Pid;internal readonly long Time,Generation;internal Permit(IntPtr w,uint p,long t,long g){Window=w;Pid=p;Time=t;Generation=g;}}
+   private sealed class Permit{internal readonly IntPtr Window;internal readonly uint Pid;internal readonly long Time,Generation,Creation;internal Permit(IntPtr w,uint p,long c,long t,long g){Window=w;Pid=p;Creation=c;Time=t;Generation=g;}}
    private readonly IntPtr target;private readonly NarrowChord chord=new NarrowChord();private readonly ManualResetEvent ready=new ManualResetEvent(false);
-   private Thread thread;private HookProc callback;private IntPtr hook;private uint threadId;private volatile bool enabled;private Permit permit;private long generation,invalidatedGeneration;private readonly NoticeFence notices=new NoticeFence();private volatile bool unhookConfirmed;private int stopAttempted;private volatile bool stopConfirmed;private static readonly long Ttl=Stopwatch.Frequency/5;
+   private Thread thread;private HookProc callback;private IntPtr hook;private uint threadId;private volatile bool enabled,workerStopped;private Permit permit;private long generation,invalidatedGeneration;private readonly NoticeFence notices=new NoticeFence();private volatile bool unhookConfirmed;private int stopAttempted;private volatile bool stopConfirmed;private static readonly long Ttl=Stopwatch.Frequency/5;
    internal NarrowWinV(IntPtr window){target=window;}
    private static bool DefaultDesktop(){IntPtr d=OpenInputDesktop(0,false,0x0001);if(d==IntPtr.Zero)return false;try{var n=new StringBuilder(128);uint needed;return GetUserObjectInformation(d,2,n,(uint)n.Capacity*2,out needed)&&String.Equals(n.ToString(),"Default",StringComparison.OrdinalIgnoreCase);}finally{CloseDesktop(d);}}
    private static bool MediumOrLower(uint pid){IntPtr process=OpenProcess(0x1000,false,pid);if(process==IntPtr.Zero)return false;try{IntPtr token;if(!OpenProcessToken(process,0x0008,out token))return false;try{uint needed;GetTokenInformation(token,25,IntPtr.Zero,0,out needed);if(needed==0||needed>4096)return false;IntPtr data=Marshal.AllocHGlobal((int)needed);try{if(!GetTokenInformation(token,25,data,needed,out needed))return false;IntPtr sid=Marshal.ReadIntPtr(data);if(sid==IntPtr.Zero)return false;IntPtr count=GetSidSubAuthorityCount(sid);if(count==IntPtr.Zero)return false;byte n=Marshal.ReadByte(count);if(n==0)return false;IntPtr last=GetSidSubAuthority(sid,(uint)(n-1));if(last==IntPtr.Zero)return false;int level=Marshal.ReadInt32(last);return level>=0x1000&&level<=0x2000;}finally{Marshal.FreeHGlobal(data);}}finally{CloseHandle(token);}}finally{CloseHandle(process);}}
+   private static long ProcessCreation(uint pid){if(pid==0)return 0;IntPtr process=OpenProcess(0x101000,false,pid);if(process==IntPtr.Zero)return 0;try{long creation,exit,kernel,user;return WaitForSingleObject(process,0)==258&&GetProcessTimes(process,out creation,out exit,out kernel,out user)&&WaitForSingleObject(process,0)==258?creation:0;}finally{CloseHandle(process);}}
    // Call from the owning UI timer outside the hook. No arbitrary process information is persisted.
    private void Invalidate(Permit p){if(p==null)return;long seen;do{seen=Interlocked.Read(ref invalidatedGeneration);if(seen>=p.Generation)break;}while(Interlocked.CompareExchange(ref invalidatedGeneration,p.Generation,seen)!=seen);Interlocked.CompareExchange(ref permit,null,p);}
    internal void RefreshPermit(){
      Permit old=Volatile.Read(ref permit);
+     if(!WorkerActive()){Invalidate(old);throw new InvalidOperationException("Shortcut worker stopped or registration unavailable");}
      if(!enabled||!DefaultDesktop()){Invalidate(old);return;}
      IntPtr w=GetForegroundWindow();if(w==IntPtr.Zero){Invalidate(old);return;}
      uint pid;Native.GetWindowThreadProcessId(w,out pid);
-     if(pid==0||!MediumOrLower(pid)||(w!=target&&!Native.TrustedOwner(w))){Invalidate(old);return;}
+     long creation=ProcessCreation(pid);
+     if(!ShortcutForeground.Admit(true,MediumOrLower(pid),w,pid,creation)){Invalidate(old);return;}
      uint again;Native.GetWindowThreadProcessId(w,out again);long now=Stopwatch.GetTimestamp();
-     if(!enabled||again!=pid||GetForegroundWindow()!=w){Invalidate(old);return;}
+     if(!enabled||!ShortcutForeground.Same(w,pid,creation,GetForegroundWindow(),again,ProcessCreation(again))){Invalidate(old);return;}
      // Preserve the generation only for a consecutively validated same foreground within TTL.
-     bool same=old!=null&&old.Generation>Interlocked.Read(ref invalidatedGeneration)&&old.Window==w&&old.Pid==pid&&now>=old.Time&&now-old.Time<=Ttl;
+     bool same=old!=null&&old.Generation>Interlocked.Read(ref invalidatedGeneration)&&ShortcutForeground.Same(old.Window,old.Pid,old.Creation,w,pid,creation)&&now>=old.Time&&now-old.Time<=Ttl;
      if(!same){Invalidate(old);old=null;}
      long g=same?old.Generation:Interlocked.Increment(ref generation);
      if(g<=0||!enabled)return;
-     var next=new Permit(w,pid,now,g);
+     var next=new Permit(w,pid,creation,now,g);
      Interlocked.CompareExchange(ref permit,next,old);
      if(!enabled||g<=Interlocked.Read(ref invalidatedGeneration))Invalidate(next);
    }
-   private long EligibleGeneration(){
+   private long EligibleGeneration(bool exactProcess=true){
      Permit p=Volatile.Read(ref permit);long now=Stopwatch.GetTimestamp();
      if(!enabled||p==null)return 0;
      if(p.Generation<=Interlocked.Read(ref invalidatedGeneration)||now<p.Time||now-p.Time>Ttl){Invalidate(p);return 0;}
      IntPtr w=GetForegroundWindow();if(w!=p.Window){Invalidate(p);return 0;}
      uint pid;Native.GetWindowThreadProcessId(w,out pid);
-     if(pid!=p.Pid){Invalidate(p);return 0;}
+     if(pid!=p.Pid||(exactProcess&&!ShortcutForeground.Same(p.Window,p.Pid,p.Creation,w,pid,ProcessCreation(pid)))){Invalidate(p);return 0;}
      Permit current=Volatile.Read(ref permit);return enabled&&current!=null&&current.Generation==p.Generation&&p.Generation>Interlocked.Read(ref invalidatedGeneration)?p.Generation:0;
    }
+   private bool WorkerActive(){Thread t=thread;return HookStartup.WorkerActive(enabled,workerStopped,t!=null&&t.IsAlive,Interlocked.CompareExchange(ref hook,IntPtr.Zero,IntPtr.Zero)!=IntPtr.Zero);}
    internal HookStartResult Start(){
      if(thread!=null||Volatile.Read(ref stopAttempted)!=0)return HookStartResult.CleanupHeld;
      try{
@@ -146,23 +161,27 @@ namespace BloodyClipboard {
        foreach(int k in new[]{0x5b,0x5c,0x56,0x10,0x11,0x12})if((GetAsyncKeyState(k)&0x8000)!=0)return HookStartResult.UnavailableClean;
      }catch{return HookStartResult.UnavailableClean;} // no native registration was attempted
      try{
-       enabled=true;unhookConfirmed=false;thread=new Thread(Run);thread.IsBackground=true;thread.Start();
-       if(!ready.WaitOne(1000)||hook==IntPtr.Zero||!enabled||!thread.IsAlive)return HookStartup.Settle(false,Stop);
-       RefreshPermit();return HookStartup.Settle(hook!=IntPtr.Zero&&enabled&&thread.IsAlive,Stop);
+       enabled=true;workerStopped=false;unhookConfirmed=false;thread=new Thread(Run);thread.IsBackground=true;thread.Start();
+       if(!ready.WaitOne(1000)||!WorkerActive())return HookStartup.Settle(false,Stop);
+       RefreshPermit();return HookStartup.Settle(WorkerActive(),Stop);
      }catch{return HookStartup.Settle(false,Stop);}
    }
    private void Run(){
      try{threadId=GetCurrentThreadId();Msg m;PeekMessage(out m,IntPtr.Zero,0,0,0);callback=OnKey;hook=SetWindowsHookEx(WH_KEYBOARD_LL,callback,GetModuleHandle(null),0);if(hook==IntPtr.Zero){unhookConfirmed=true;return;}ready.Set();while(enabled&&GetMessage(out m,IntPtr.Zero,0,0)>0){TranslateMessage(ref m);DispatchMessage(ref m);}}
-     catch{enabled=false;}finally{if(hook!=IntPtr.Zero){unhookConfirmed=UnhookWindowsHookEx(hook);if(unhookConfirmed)hook=IntPtr.Zero;}else unhookConfirmed=true;ready.Set();}
+     catch{enabled=false;}finally{
+       // Normal WM_QUIT, error and installation failure all withdraw the live witness immediately.
+       enabled=false;workerStopped=true;Interlocked.Exchange(ref permit,null);notices.Clear();
+       try{IntPtr owned=Interlocked.CompareExchange(ref hook,IntPtr.Zero,IntPtr.Zero);if(owned!=IntPtr.Zero){unhookConfirmed=UnhookWindowsHookEx(owned);if(unhookConfirmed)Interlocked.Exchange(ref hook,IntPtr.Zero);}else unhookConfirmed=true;}catch{unhookConfirmed=false;}finally{ready.Set();}
+     }
    }
-   private IntPtr OnKey(int code,IntPtr w,IntPtr l){if(code>=0&&enabled){try{uint msg=(uint)w.ToInt64();if(msg==WM_KEYDOWN||msg==WM_SYSKEYDOWN||msg==WM_KEYUP||msg==WM_SYSKEYUP){KeyInfo k=(KeyInfo)Marshal.PtrToStructure(l,typeof(KeyInfo));bool down=msg==WM_KEYDOWN||msg==WM_SYSKEYDOWN;bool injected=(k.flags&(LLKHF_INJECTED|LLKHF_LOWER_IL_INJECTED))!=0;long g=EligibleGeneration();if(chord.Step(k.vk,down,injected,g,()=>Notify(g)))return new IntPtr(1);}}catch{chord.Fault();}}return CallNextHookEx(hook,code,w,l);}
+   private IntPtr OnKey(int code,IntPtr w,IntPtr l){if(code>=0&&enabled){try{uint msg=(uint)w.ToInt64();if(msg==WM_KEYDOWN||msg==WM_SYSKEYDOWN||msg==WM_KEYUP||msg==WM_SYSKEYUP){KeyInfo k=(KeyInfo)Marshal.PtrToStructure(l,typeof(KeyInfo));bool down=msg==WM_KEYDOWN||msg==WM_SYSKEYDOWN;bool injected=(k.flags&(LLKHF_INJECTED|LLKHF_LOWER_IL_INJECTED))!=0;if(!NarrowChord.ShouldTrack(chord.Tracking(),k.vk))return CallNextHookEx(hook,code,w,l);long g=EligibleGeneration(NarrowChord.RelevantKey(k.vk));if(chord.Step(k.vk,down,injected,g,()=>Notify(g)))return new IntPtr(1);}}catch{chord.Fault();}}return CallNextHookEx(hook,code,w,l);}
    private bool Notify(long g){
-     if(g<=0||EligibleGeneration()!=g)return false;
+     if(g<=0||!DefaultDesktop()||EligibleGeneration()!=g)return false;
      long id=notices.Offer(g,Stopwatch.GetTimestamp(),Ttl);if(id==0)return false;
-     if(EligibleGeneration()==g&&PostMessage(target,NotifyMessage,new UIntPtr((ulong)id),IntPtr.Zero))return true;
+     if(DefaultDesktop()&&EligibleGeneration()==g&&PostMessage(target,NotifyMessage,new UIntPtr((ulong)id),IntPtr.Zero))return true;
      notices.Cancel(id);return false;
    }
-   internal bool AcceptNotice(long id){long g=EligibleGeneration();return notices.Accept(id,g,Stopwatch.GetTimestamp(),Ttl)&&EligibleGeneration()==g;}
+   internal bool AcceptNotice(long id){long g=DefaultDesktop()?EligibleGeneration():0;return notices.Accept(id,g,Stopwatch.GetTimestamp(),Ttl)&&DefaultDesktop()&&EligibleGeneration()==g;}
    internal bool Stop(){
      enabled=false;Interlocked.Exchange(ref permit,null);notices.Clear();
      // One settlement per helper, including startup failure, explicit Stop and Dispose.
