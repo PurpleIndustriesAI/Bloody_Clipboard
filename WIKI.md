@@ -26,3 +26,11 @@ A6 Python synthetic suite: 74 passed. Separate independent controls: six passed.
 The watcher is mounted in the installed 0.1.1.1 development build; live owner-scoped recording acceptance and the encrypted history mount remain open.
 
 * [Win+V developer qualification](native/windows/qualification/winv/README.md): 290 independent synthetic controls. Native keyboard behavior and integration are open.
+
+
+## Development evidence and proposed process
+
+* [Blood developer guide](docs/BLOOD_DEVELOPER_GUIDE.md): official version matched documentation and first pass verification.
+* [Development history](docs/DEVELOPMENT_HISTORY.md): separate historical source, release, install and native receipts.
+* [Workflow draft](docs/DEVELOPMENT_WORKFLOW.md): actual visual and behavior acceptance before release; final standard pending owner approval.
+* [Machine catalog](docs/development_catalog.json): documentation IDs and unclosed gates.

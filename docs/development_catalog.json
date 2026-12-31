@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "job": "BLOODY-CLIPBOARD-DEVELOPMENT-DOCS-A3",
+  "status": "documentation proposal; independent review and owner visual acceptance pending",
+  "date_utc": "2026-12-31",
+  "base": "de240848e0378bf03fb5f6e59bbbff1e4d8f674f",
+  "author": "Astra (OpenAI assistant; exact served model revision unavailable)",
+  "tags": [
+    "blood",
+    "documentation",
+    "design",
+    "verification",
+    "visual acceptance",
+    "rollback",
+    "release",
+    "native clipboard"
+  ],
+  "documents": [
+    {
+      "path": "BLOOD_DEVELOPER_GUIDE.md",
+      "category": "toolchain",
+      "tags": [
+        "Blood 0.0.28",
+        "compiler",
+        "ownership",
+        "FFI",
+        "testing"
+      ]
+    },
+    {
+      "path": "DEVELOPMENT_HISTORY.md",
+      "category": "chronology",
+      "tags": [
+        "releases",
+        "fixture evidence",
+        "design miss"
+      ]
+    },
+    {
+      "path": "DEVELOPMENT_WORKFLOW.md",
+      "category": "draft policy",
+      "tags": [
+        "acceptance gates",
+        "native",
+        "review",
+        "rollback"
+      ]
+    }
+  ],
+  "blood": {
+    "version": "0.0.28",
+    "release_commit": "c3b7430d145ebedb7248e0b92a86780d14c8c211",
+    "linux_vm_tests": 12,
+    "independent_extra_controls": 3,
+    "windows_vm": "blocked by historical exFAT store refusal",
+    "native_blood_connected": false
+  },
+  "native_windows": {
+    "public_latest": "0.1.1.4",
+    "public_test_total": 580,
+    "physical_win_v": "partial: Start also opened",
+    "prior_window_at_96_dpi": [
+      900,
+      650
+    ],
+    "target_logical_window": [
+      420,
+      480
+    ],
+    "candidates": [
+      {
+        "version": "0.1.1.7",
+        "attempt": "A1.3",
+        "synthetic_windows_checks": 613,
+        "state": "visual hold: blank More and weak Search"
+      },
+      {
+        "version": "0.1.1.8",
+        "attempt": "A1.4",
+        "synthetic_windows_checks": 613,
+        "state": "visual hold: blank Search and More"
+      },
+      {
+        "attempt": "A1.5",
+        "state": "preliminary readable isolated fixture; final source and tests pending",
+        "root_cause": "36px header; children 58x94 and 50x104 clipped by next row",
+        "fixture_sizes": [
+          [
+            420,
+            480
+          ],
+          [
+            360,
+            400
+          ]
+        ]
+      },
+      {
+        "version": "0.1.1.9",
+        "state": "owner rejected same title row search placement; native correction pending"
+      }
+    ],
+    "owner_visual_acceptance": false,
+    "modular_parts_approved": false
+  },
+  "public_release_tags": [
+    "v0.1.0-preview.1",
+    "v0.1.0-windows.1",
+    "v0.1.1-windows.1",
+    "v0.1.1-windows.2",
+    "v0.1.1-windows.3",
+    "v0.1.1-windows.4"
+  ],
+  "public_commits": [
+    "522b51085e5829fd9d20b9b0670daee9c37ffad6",
+    "dc0812ba4a6d15ef3e7bb8d5acfa5e561712fc42",
+    "152f02ddb6070490feec5489941cd26391db0fd9",
+    "83646262262411dd47541bcc9c1f95832ee82abd",
+    "9d09744a53293f8518853673b84742b9ddb13dfd",
+    "e0efd37d2b9c043adedb5c45d4713c67406818c4",
+    "ee62872dbbedbfbe889885d0c7773d396e46de64",
+    "857575a66a873f0a4c86892d648133a812019a90",
+    "01fad13daada127b9354c7e91ab9b606805c018b",
+    "2a12fad70db96499bad3fb6c3f561de14fa3baeb",
+    "4d4afb7278dc22fa9b91173c0d2b35c45c51642c",
+    "de240848e0378bf03fb5f6e59bbbff1e4d8f674f"
+  ],
+  "next": "independent documentation review; exact native visual correction and owner approval; final workflow and Modular Parts afterward"
+}

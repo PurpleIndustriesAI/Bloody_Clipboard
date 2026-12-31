@@ -70,5 +70,12 @@
     },
     "installed_version": "0.1.1.1",
     "latest_build_gui_verified": false
+  },
+  "development_documentation": {
+    "path": "docs/development_catalog.json",
+    "status": "draft pending independent review and owner native visual acceptance",
+    "guide": "docs/BLOOD_DEVELOPER_GUIDE.md",
+    "history": "docs/DEVELOPMENT_HISTORY.md",
+    "workflow": "docs/DEVELOPMENT_WORKFLOW.md"
   }
 }

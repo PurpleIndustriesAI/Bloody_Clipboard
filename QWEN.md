@@ -11,3 +11,8 @@ For the reviewed native Windows bridge, read [A2 instructions](native/windows/RE
 Use [capture A3](native/windows/capture/README.md) and [durable A3](native/windows/durable/README.md) exact manifests for separate source integration. Keep default session only, root loss/census gates and immutable consent; use exact fictional controls before native mounting. Do not claim source tests establish native effects.
 
 Review the mounted capture A2 controller and exact normal upgrade in native/windows/README.md. Preserve root quarantine on uncertain cleanup and no automatic watcher or real media tests.
+
+
+## First pass and native visual gates
+
+Before a Blood change, use [version specific developer guide](docs/BLOOD_DEVELOPER_GUIDE.md) and verify compiler, package, capabilities, smallest reproduction and independent oracle. Do not use source assertions as proof of live native effect. Read [development history](docs/DEVELOPMENT_HISTORY.md) for the actual visual design miss and [proposed workflow](docs/DEVELOPMENT_WORKFLOW.md) for the draft acceptance process. Compact UI remains held for actual rendered labels and owner approval; no Modular Parts promotion yet. Read changed files back and verify the exact intended effect before reporting completion. See [catalog](docs/development_catalog.json).

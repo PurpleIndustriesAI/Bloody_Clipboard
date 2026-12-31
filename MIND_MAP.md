@@ -29,3 +29,12 @@
   * Scoped media references, bounded census and event generations
   * Exact consent, encrypted snapshot and durable unknown-write fence
   * Native mounting and acceptance remain separate
+
+
+* Development process
+  * [Pinned Blood developer guide](docs/BLOOD_DEVELOPER_GUIDE.md)
+  * [Chronological evidence and visual miss](docs/DEVELOPMENT_HISTORY.md)
+  * [Draft workflow and acceptance checklist](docs/DEVELOPMENT_WORKFLOW.md)
+  * [Machine catalog](docs/development_catalog.json)
+  * Actual compact native rendering, owner approval, then final workflow and Modular Parts
+  * Separate actual physical Win+V, native media, protected history and Blood runtime acceptance

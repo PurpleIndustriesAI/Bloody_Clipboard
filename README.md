@@ -45,3 +45,11 @@ The public repository does not currently provide a software license. No addition
 See QWEN.md, WIKI.md, MIND_MAP.md and CATALOG.json for implementation and review guidance.
 
 Source authorship: Astra and OpenAI assistant workers, exact served model variants unavailable. Source review and synthetic execution: independent Astra worker, exact served model variant unavailable. Review date: December 31, 2026 UTC.
+
+
+## Development journal and Blood developer guide
+
+- [Blood developer guide](docs/BLOOD_DEVELOPER_GUIDE.md): pinned compiler, official guides, first pass tests and native boundary.
+- [Development history](docs/DEVELOPMENT_HISTORY.md): public prereleases, actual native visual miss and separate acceptance evidence.
+- [Proposed workflow](docs/DEVELOPMENT_WORKFLOW.md): draft release gates pending owner acceptance of the actual compact UI.
+- [Development catalog](docs/development_catalog.json): structured references, states and next actions.
