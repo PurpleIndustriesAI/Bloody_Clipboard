@@ -1,0 +1,42 @@
+// Astra source experiment. All native routes are deliberately unavailable.
+// This fictional gate has no host effect, authority issuer or persistent custody.
+@derive(Copy, Eq) pub enum AdapterLane { Fictional, Native }
+@derive(Copy, Eq) pub enum AdapterDecision { Denied, Unsupported, Stale, MetadataOnly }
+pub struct AdapterPolicy {
+    enabled: bool = false
+    owner: str = ""
+    session: str = ""
+    device: str = ""
+    caller: str = ""
+    generation: u64 = 0
+    expires: u64 = 0
+}
+pub struct AdapterEvent {
+    lane: AdapterLane
+    owner: str
+    session: str
+    device: str
+    caller: str
+    generation: u64
+    sequence: u64
+    observation: u64
+    privacy: Privacy
+    receipt_verified: bool = false
+}
+pub fn adapter_admit(policy: AdapterPolicy, event: AdapterEvent, active_sequence: u64, last_sequence: u64, now: u64, last_observation: u64) -> AdapterDecision {
+    if !policy.enabled || !opaque_ref(policy.owner, true) || !opaque_ref(policy.session, true) ||
+        !opaque_ref(policy.device, true) || !opaque_ref(policy.caller, true) ||
+        policy.generation == 0 || policy.expires == 0 || now >= policy.expires ||
+        event.owner != policy.owner || event.session != policy.session ||
+        event.device != policy.device || event.caller != policy.caller ||
+        event.generation != policy.generation || event.privacy != .OrdinaryContent ||
+        !event.receipt_verified {
+        return .Denied
+    }
+    if event.sequence == 0 || event.sequence != active_sequence || event.sequence <= last_sequence ||
+        event.observation != now || event.observation < last_observation {
+        return .Stale
+    }
+    if event.lane != .Fictional { return .Unsupported }
+    .MetadataOnly
+}

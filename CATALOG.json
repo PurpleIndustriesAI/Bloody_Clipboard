@@ -1,11 +1,30 @@
 {
   "job": "BLOODY_CLIPBOARD_A6",
   "category": "clipboard and media reference metadata",
-  "tags": ["clipboard", "media reference", "privacy", "retention", "Blood experiment", "Python specification"],
-  "status": "reviewed source preview",
-  "verification": {"tracked_python_tests": 74, "independent_extra_controls": 6, "blood_compiled": false, "native": false},
+  "tags": [
+    "clipboard",
+    "media reference",
+    "privacy",
+    "retention",
+    "Blood experiment",
+    "Python specification"
+  ],
+  "status": "reviewed interactive source preview",
+  "verification": {
+    "tracked_python_tests": 74,
+    "independent_extra_controls": 6,
+    "blood_linux_compiler_check": true,
+    "blood_vm_tests": 12,
+    "independent_blood_extra_controls": 3,
+    "browser_source_checks": 11,
+    "actual_browser_controls": 22,
+    "windows_blood_vm": false,
+    "native": false
+  },
   "license": "no license verified or newly granted",
   "author": "Astra / OpenAI assistant, exact served model variant unavailable",
   "review_date_utc": "2026-12-31",
-  "next": "independent native adapter and compiler acceptance"
+  "next": "approved native shell, protected receipts and durable storage",
+  "release": "v0.1.0-preview.1",
+  "quick_start": "preview/index.html"
 }

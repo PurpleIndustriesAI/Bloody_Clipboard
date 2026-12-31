@@ -1,0 +1,18 @@
+const fs=require('node:fs'), vm=require('node:vm'), assert=require('node:assert/strict'),path=require('node:path');
+const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
+const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];new vm.Script(script);
+const ctx=vm.createContext({});vm.runInContext(script.split('let selected=')[0]+';globalThis.f={items,filterItems,validateSettings}',ctx);
+const {items,filterItems:f,validateSettings:v}=ctx.f;
+const p={days:30,storage:512,entries:1000,images:500,shortcut:'Ctrl+Shift+V',persist:true,tray:true,steam:true,medal:true};
+const a=(label,fn)=>{fn();console.log('PASS',label)};
+a('seven fictional rows',()=>assert.equal(f(items,'All','','','',p).length,7));
+a('capture types',()=>assert.equal(f(items,'Captures','','','',p).length,3));
+a('game and category',()=>assert.equal(f(items,'Steam','','Orbit Circuit','',p).length,1));
+a('today',()=>assert.equal(f(items,'All','','','today',p).length,3));
+a('week',()=>assert.equal(f(items,'All','','','week',p).length,5));
+a('search',()=>assert.equal(f(items,'All','neon','','',p).length,2));
+a('retention and source toggle',()=>assert.equal(f(items,'All','','','',{...p,days:2,steam:false}).length,3));
+a('image bound',()=>assert.equal(f(items,'All','','','',{...p,images:0}).length,6));
+a('valid preferences',()=>assert.equal(v(p),true));
+a('invalid preferences',()=>{assert.equal(v({...p,images:1001}),false);assert.equal(v({...p,shortcut:'Ctrl+Ctrl+V'}),false)});
+a('private source guards',()=>{assert.ok(html.includes("default-src 'none'"));assert.ok(!/navigator\.clipboard|fetch\(|localStorage|https?:\/\//.test(script));assert.ok(items.every(x=>!x.ref||x.ref.startsWith('fixture://')))});

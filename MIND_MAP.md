@@ -15,4 +15,7 @@
 * Separate future acceptance
   * Native receipt and owner policy
   * Durable protected storage
-  * Blood compilation
+  * Native Blood shell and Windows VM acceptance
+* Verified source preview
+  * Linux Blood compiler and pure adapter
+  * Local browser interface and setup

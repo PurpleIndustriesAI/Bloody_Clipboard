@@ -1,11 +1,17 @@
 # Bloody_Clipboard
 Bloody Clipboard: Blood-based clipboard history and media reference project
 
-## A6 source preview
+## v0.1.0 preview.1
 
 An original experimental clipboard history and media reference metadata reducer. It separates clipboard metadata from Steam and Medal media references, applies retention and capacity controls, and checks scoped evidence before querying the shared reference namespace.
 
-The Python implementation is an executable synthetic specification. The Blood 0.0.28 experiment and its fixtures are included for review; compilation and interoperability have not been verified.
+The Python implementation is an executable synthetic specification. Blood 0.0.28 now passes an actual offline Linux compiler check and five original VM tests. The reviewed adapter adds seven more tests (12 total); native capture remains unsupported. The Windows signed compiler starts, but its database lock was refused on exFAT before any VM tests executed. See [Blood runtime](docs/BLOOD_RUNTIME.md).
+
+## Quick start
+
+**Human:** download the source preview release, extract it, and open `preview/index.html` in a browser. This is a local interactive demonstration with fictional data; no installation, real clipboard, recording, file access, network or background hooks. The compact title bar, centered search, categories, inspector and settings follow the accepted charcoal design.
+
+**Agent:** read [preview setup](preview/README.md), [runtime](docs/BLOOD_RUNTIME.md), `CATALOG.json` and `QWEN.md`. Run `node preview/test-preview.cjs` and the Python suite. The interface has 11 source checks and 22 actual browser controls across desktop and compact views. Native behavior and global shortcuts require a future verified installer.
 
 ### Run the synthetic tests
 
@@ -19,7 +25,7 @@ The A6 source suite passed 74 tests. An independent source review also passed si
 
 ### Scope and limitations
 
-The current reducer models owner policy, typed capture evidence, monotonic observation time, bounded retained metadata, and lifetime reference bindings. It does not implement native clipboard capture, file or media deletion, actual owner permission verification, system integration, encrypted object storage, durable state across process restarts, or a working Blood runtime. Retention removes metadata only, never the source object or its lifetime handle binding.
+The current reducer models owner policy, typed capture evidence, monotonic observation time, bounded retained metadata, and lifetime reference bindings. It does not implement native clipboard capture, file or media deletion, actual owner permission verification, system integration, encrypted object storage, durable state across process restarts, or a complete native Blood application. Retention removes metadata only, never the source object or its lifetime handle binding.
 
 The public repository does not currently provide a software license. No additional redistribution license is granted by this preview.
 

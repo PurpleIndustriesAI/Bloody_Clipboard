@@ -1,0 +1,49 @@
+// Synthetic values only. No OS access or raw clipboard contents.
+fn adapter_policy() -> AdapterPolicy {
+    AdapterPolicy { enabled: true, owner: "fictional_owner", session: "fictional_session", device: "fixture_device", caller: "fixture_caller", generation: 1, expires: 200 }
+}
+fn adapter_event(lane: AdapterLane, privacy: Privacy) -> AdapterEvent {
+    AdapterEvent { lane, owner: "fictional_owner", session: "fictional_session", device: "fixture_device", caller: "fixture_caller", generation: 1, sequence: 8, observation: 100, privacy, receipt_verified: true }
+}
+test "disabled default never admits event" {
+    assert adapter_admit(AdapterPolicy {}, adapter_event(.Fictional, .OrdinaryContent), 8, 7, 100, 90) == .Denied
+}
+test "valid fictional metadata only and native unavailable" {
+    assert adapter_admit(adapter_policy(), adapter_event(.Fictional, .OrdinaryContent), 8, 7, 100, 90) == .MetadataOnly
+    assert adapter_admit(adapter_policy(), adapter_event(.Native, .OrdinaryContent), 8, 7, 100, 90) == .Unsupported
+}
+test "privacy before native availability" {
+    assert adapter_admit(adapter_policy(), adapter_event(.Native, .Unknown), 8, 7, 100, 90) == .Denied
+    assert adapter_admit(adapter_policy(), adapter_event(.Fictional, .Sensitive), 8, 7, 100, 90) == .Denied
+}
+test "scope and generation must be current" {
+    let event = adapter_event(.Fictional, .OrdinaryContent)
+    event.session = "other_session"
+    assert adapter_admit(adapter_policy(), event, 8, 7, 100, 90) == .Denied
+    event.session = "fictional_session"
+    event.generation = 2
+    assert adapter_admit(adapter_policy(), event, 8, 7, 100, 90) == .Denied
+}
+test "receipt and expiry before stale or availability" {
+    let event = adapter_event(.Native, .OrdinaryContent)
+    event.receipt_verified = false
+    assert adapter_admit(adapter_policy(), event, 9, 7, 100, 90) == .Denied
+    event.receipt_verified = true
+    assert adapter_admit(adapter_policy(), event, 8, 7, 200, 90) == .Denied
+}
+test "stale sequence and timestamps never admit" {
+    assert adapter_admit(adapter_policy(), adapter_event(.Fictional, .OrdinaryContent), 9, 7, 100, 90) == .Stale
+    assert adapter_admit(adapter_policy(), adapter_event(.Fictional, .OrdinaryContent), 8, 7, 101, 90) == .Stale
+    assert adapter_admit(adapter_policy(), adapter_event(.Fictional, .OrdinaryContent), 8, 7, 100, 101) == .Stale
+}
+
+test "exact device caller and consumed sequence" {
+    let event = adapter_event(.Fictional, .OrdinaryContent)
+    event.device = "other_device"
+    assert adapter_admit(adapter_policy(), event, 8, 7, 100, 90) == .Denied
+    event.device = "fixture_device"
+    event.caller = "other_agent"
+    assert adapter_admit(adapter_policy(), event, 8, 7, 100, 90) == .Denied
+    event.caller = "fixture_caller"
+    assert adapter_admit(adapter_policy(), event, 8, 8, 100, 90) == .Stale
+}

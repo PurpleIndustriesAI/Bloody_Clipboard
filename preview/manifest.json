@@ -1,0 +1,40 @@
+{
+  "native": false,
+  "status": "source-only",
+  "schema": 1,
+  "files": [
+    {
+      "bytes": 21338,
+      "path": "preview/index.html",
+      "sha256": "980ad13519126280ddf4b5922abcd15610e0ea6ebfd9daf601c8cebbc5278adb"
+    },
+    {
+      "bytes": 1701,
+      "path": "preview/test-preview.cjs",
+      "sha256": "4161df9904fe64fd4324860f959fae04ad681f79c59f8e25e8cbdd8ab72c2de1"
+    },
+    {
+      "bytes": 1941,
+      "path": "preview/browser-controls.js",
+      "sha256": "cb5a0ddb57a207b9fa8d5e67d07b75ee1511d2ab6c6f5162656b84e0c767e14a"
+    },
+    {
+      "bytes": 1566,
+      "path": "preview/README.md",
+      "sha256": "36b1a87f60add124fa2736fb410dbe749bdc2a0cbcb837b05a7d4c80ca57906d"
+    }
+  ],
+  "category": "interface-preview",
+  "job": "BLOODY-CLIPBOARD-UI-PREVIEW-A1",
+  "tags": [
+    "clipboard",
+    "preview",
+    "offline",
+    "Blood",
+    "Steam",
+    "Medal",
+    "accessibility"
+  ],
+  "base": "dc0812ba4a6d15ef3e7bb8d5acfa5e561712fc42",
+  "author": "Astra OpenAI assistant (exact served model unknown)"
+}

@@ -7,8 +7,10 @@
 * Observation: media reference with current grant and typed chronology; two matching observations can make a reference ready.
 * Retention: bounded metadata by age, count, size and image capacity; source objects and lifetime reference bindings remain untouched.
 * Current scope: fictional native receipt and grant evidence inputs, not a registered permission provider.
-* Experimental Blood: source and fixtures retained; compiler acceptance pending.
+* Blood: actual offline Linux 0.0.28 compiler check and 12 VM tests including the pure adapter. Windows lock refusal and native acceptance remain open.
 
 ## Verification
 
 A6 Python synthetic suite: 74 passed. Separate independent controls: six passed. Native systems and durable storage are outside this source preview.
+
+* Interface: [offline preview](preview/README.md), fictional data, 11 source and 22 actual browser controls. No native capture.

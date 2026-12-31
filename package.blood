@@ -1,0 +1,6 @@
+Package {
+    name: "bloody_clipboard"
+    toolchain: "0.0.28"
+    caps: []
+    test_caps: []
+}
