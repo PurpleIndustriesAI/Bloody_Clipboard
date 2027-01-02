@@ -26,3 +26,7 @@ A6 Python synthetic suite: 74 passed. Separate independent controls: six passed.
 The watcher is mounted in the installed 0.1.1.1 development build; live owner-scoped recording acceptance and the encrypted history mount remain open.
 
 * [Win+V developer qualification](native/windows/qualification/winv/README.md): 290 independent synthetic controls. Native keyboard behavior and integration are open.
+
+## Native Windows prerelease navigation
+
+[Release](https://github.com/PurpleIndustriesAI/Bloody_Clipboard/releases/tag/v0.1.2.0-windows.1) · [Exact setup and rollback](https://github.com/PurpleIndustriesAI/Bloody_Clipboard/blob/42c6b51c70ac1b89360864bca7c04c5cdefb9e7a/native/windows/RELEASE_0120.md) · [Manifest](https://github.com/PurpleIndustriesAI/Bloody_Clipboard/blob/42c6b51c70ac1b89360864bca7c04c5cdefb9e7a/native/windows/manifest.json). This package is version 0.1.2.0; default branch native source and the historical 0.1.1.1 installation receipt are different evidence. See the [version selector](README.md#choose-the-right-version) for exact digests, release scope and remaining acceptance.

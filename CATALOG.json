@@ -69,6 +69,36 @@
       "mounted": false
     },
     "installed_version": "0.1.1.1",
-    "latest_build_gui_verified": false
+    "latest_build_gui_verified": false,
+    "installed_version_scope": "historical independent receipt; not current host inventory",
+    "default_branch_manifest_version": "0.1.1.4 review candidate",
+    "public_prerelease": {
+      "tag": "v0.1.2.0-windows.1",
+      "revision": "42c6b51c70ac1b89360864bca7c04c5cdefb9e7a",
+      "release_url": "https://github.com/PurpleIndustriesAI/Bloody_Clipboard/releases/tag/v0.1.2.0-windows.1",
+      "guide": "https://github.com/PurpleIndustriesAI/Bloody_Clipboard/blob/42c6b51c70ac1b89360864bca7c04c5cdefb9e7a/native/windows/RELEASE_0120.md",
+      "manifest": "https://github.com/PurpleIndustriesAI/Bloody_Clipboard/blob/42c6b51c70ac1b89360864bca7c04c5cdefb9e7a/native/windows/manifest.json",
+      "manifest_git": "a6c63592a0dc09f3ca1322545145741ec2e9b976",
+      "archive_name": "Bloody_Clipboard_Windows_0.1.2.0_prerelease.zip",
+      "archive_bytes": 61563,
+      "published_asset_sha256": "f7c80eb0ce9389e88706b4ccbcf1f1626962b2d15e7fbcc5b806f13bfba9de26",
+      "exe_bytes": 116736,
+      "exe_sha256": "d02562bc79f6dd6509d0c0aaa2077790fbc2239bb11bf35de3c5cecee703b669",
+      "previous_exe_sha256": "6e2077fe432362b9cbbade35b72f4cb2358c765186a164a6f78ae11a3fb41f6b",
+      "unsigned": true,
+      "source_review": "GO",
+      "checks": {
+        "native_synthetic": 613,
+        "geometry": 3,
+        "local_keyboard": 2,
+        "fictional_upgrade": 11
+      },
+      "manifest_live_installed": false,
+      "manifest_physical_win_v": false,
+      "manifest_actual_media": false,
+      "manifest_actual_tray": false,
+      "manifest_actual_outside_click": false,
+      "current_host_inventory": "not inferred"
+    }
   }
 }

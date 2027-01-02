@@ -29,3 +29,9 @@
   * Scoped media references, bounded census and event generations
   * Exact consent, encrypted snapshot and durable unknown-write fence
   * Native mounting and acceptance remain separate
+
+* Native Windows prerelease 0.1.2.0
+  * Exact tag and package identity in the version selector
+  * Separate 0.1.1.4 default branch source
+  * Fresh install or exact upgrade and rollback
+  * Unsigned package; physical Win+V, Start residual and live acceptance open
